@@ -57,7 +57,7 @@ svg.ic { width: 18px; height: 18px; flex: none; }
 .login-art .brand b { display: block; font-size: 15px; } .login-art .brand small { font-size: 12.5px; color: rgba(255,255,255,.55); }
 .login-art h2 { font-size: clamp(36px, 4.2vw, 64px); line-height: 1.02; letter-spacing: -.045em; font-weight: 300; max-width: 13ch; }
 .login-art h2 b { font-weight: 650; color: var(--brand); }
-.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid rgba(255,255,255,.14); }
+.specs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 32px; border-top: 1px solid rgba(255,255,255,.14); }
 .specs div { padding: 16px 16px 0 0; } .specs div + div { padding-left: 16px; border-left: 1px solid rgba(255,255,255,.14); }
 .specs small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); }
 .specs b { display: block; margin-top: 6px; font-size: 14.5px; font-weight: 500; }
@@ -614,7 +614,7 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
     <div class="brand rise"><i>MED</i><div><b>Medições e Contratos</b><small>Suprimentos · uso interno</small></div></div>
     <div>
       <h2 class="rise d1">Cada medição no prazo. <b>Cada contrato sob controle.</b></h2>
-      <div class="specs rise d2"><div><small>Farol</small><b>90 e 60 dias</b></div><div><small>Verba</small><b>Tempo real</b></div><div><small>Diretoria</small><b>Relatório PDF</b></div></div>
+      <div class="specs rise d2"><div><small>Farol</small><b>90 e 60 dias</b></div><div><small>Verba</small><b>Tempo real</b></div></div>
     </div>
   </div>
   <div class="login-side">
