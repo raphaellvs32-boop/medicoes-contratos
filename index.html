@@ -749,6 +749,7 @@ async function q(p) { const { data, error } = await p; if (error) throw error; r
 function msgErro(e) {
   const m = (e && (e.message || e.error_description || e.msg)) || String(e);
   if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/admin_excluir_usuario/.test(m) && /Could not find the function|schema cache/i.test(m)) return 'A exclusão de usuários ainda não foi instalada no banco. O administrador precisa rodar o arquivo 08_excluir_usuario.sql no SQL Editor do Supabase (uma vez) e tentar de novo.';
   if (/Could not find the function|schema cache/i.test(m)) return 'Esta função ainda não foi instalada no banco. O administrador precisa rodar o arquivo 07_atualizacao_completa.sql no SQL Editor do Supabase (uma vez) e tentar de novo.';
   if (/Email not confirmed/i.test(m)) return 'Confirme seu e-mail pelo link enviado pelo sistema antes de entrar.';
   if (/already registered|already been registered/i.test(m)) return 'Este e-mail já tem conta. Use Entrar.';
@@ -1710,7 +1711,7 @@ function cfgUsuarios(main) {
   const pend = lista.filter((u) => u.perfil === 'Pendente').length;
   main.append(
     card('Usuários' + (pend ? ' · ' + pend + ' aguardando liberação' : ''), null,
-      h('div', { class: 'toolbar' }, h('span', { class: 'cap muted grow' }, 'Cadastre a pessoa com uma senha provisória: o acesso já fica liberado e ela cria a própria senha no primeiro acesso. Para tirar o acesso, mude a situação para Bloqueado.'),
+      h('div', { class: 'toolbar' }, h('span', { class: 'cap muted grow' }, 'Cadastre a pessoa com uma senha provisória: o acesso já fica liberado e ela cria a própria senha no primeiro acesso. Para tirar o acesso por um tempo, mude a situação para Bloqueado; para remover de vez, abra a pessoa e use Excluir usuário.'),
         UI.editUser ? null : h('button', { class: 'btn pri', type: 'button', onclick: () => { UI.editUser = '__novo'; UI.credencial = null; render(); window.scrollTo(0, 0); } }, '+ Cadastrar pessoa')),
       tabela([{ t: 'Nome', v: (u) => u.nome || '—' }, { t: 'E-mail', v: (u) => u.email }, { t: 'Perfil', v: (u) => u.perfil === 'Pendente' ? chip('Pendente', 2) : u.perfil }, { t: 'Situação', v: (u) => chip(u.ativo ? 'Ativo' : 'Bloqueado', u.ativo ? 0 : 3) }, { t: 'Acessos', v: (u) => resumo(u) },
         { t: '', v: (u) => h('button', { class: 'btn sm' + (u.perfil === 'Pendente' ? ' pri' : ''), type: 'button', onclick: () => { UI.editUser = u.id; render(); window.scrollTo(0, 0); } }, u.perfil === 'Pendente' ? 'Liberar' : u.id === eu.id ? 'Meu acesso' : 'Editar') }], lista, UI, 'pgUser', 'Nenhum usuário cadastrado.')));
@@ -1783,7 +1784,14 @@ function formUsuario(u) {
       const s = gerarSenha(); b.disabled = true;
       try { await q(SB.rpc('admin_redefinir_senha', { p_id: u.id, p_senha: s })); UI.editUser = null; UI.credencial = { titulo: 'Nova senha provisória para ' + (u.nome || u.email), email: u.email, senha: s }; toast('Senha redefinida.', 'ok'); render(); window.scrollTo(0, 0); }
       catch (e2) { b.disabled = false; toast(msgErro(e2), 'e'); } } }, 'Redefinir senha')),
-    msg, h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => { UI.editUser = null; render(); } }, 'Cancelar'), h('button', { class: 'btn pri', type: 'submit' }, pend ? 'Liberar acesso' : 'Salvar')));
+    msg, h('div', { class: 'actions' },
+      u.id === eu.id ? null : h('button', { class: 'btn dang', type: 'button', style: 'margin-right:auto', title: 'Remove o login e o perfil. As medições lançadas por esta pessoa continuam no sistema.', onclick: async (ev) => {
+        const b = ev.currentTarget;
+        if (!b.dataset.conf) { b.dataset.conf = '1'; b.textContent = 'Confirmar exclusão de ' + (u.nome || u.email).split(/\s+/)[0]; msg.className = 'fmsg e'; msg.textContent = 'A pessoa perde o acesso na hora e o login é apagado. As medições e contratos que ela lançou continuam no sistema. Clique de novo para confirmar.'; return; }
+        b.disabled = true; b.textContent = 'Excluindo…';
+        try { await q(SB.rpc('admin_excluir_usuario', { p_id: u.id })); DB.perfis = DB.perfis.filter((x) => x.id !== u.id); UI.editUser = null; UI.credencial = null; toast((u.nome || u.email) + ' foi excluído(a).', 'ok'); render(); window.scrollTo(0, 0); }
+        catch (e2) { b.disabled = false; delete b.dataset.conf; b.textContent = pend ? 'Recusar e excluir' : 'Excluir usuário'; msg.className = 'fmsg e'; msg.textContent = msgErro(e2); } } }, pend ? 'Recusar e excluir' : 'Excluir usuário'),
+      h('button', { class: 'btn', type: 'button', onclick: () => { UI.editUser = null; render(); } }, 'Cancelar'), h('button', { class: 'btn pri', type: 'submit' }, pend ? 'Liberar acesso' : 'Salvar')));
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (!nome.value.trim()) { msg.className = 'fmsg e'; msg.textContent = 'Informe o nome.'; return; }
@@ -1892,7 +1900,7 @@ function render() {
 }
 function ir(p) { if (location.hash === '#' + p) render(); else location.hash = p; }
 window.addEventListener('hashchange', () => { UI.editCt = UI.editLanc = UI.editUser = null; render(); window.scrollTo(0, 0); });
-let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (ESTADO === 'app' && !document.activeElement.matches('input,select,textarea')) render(); }, 200); });
+let rz, larg = innerWidth; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth === larg) return; larg = innerWidth; if (ESTADO === 'app' && !UI.editUser && !UI.editCt && !UI.editLanc && !document.activeElement.matches('input,select,textarea')) render(); }, 200); });
 
 async function entrarComSessao(novoLogin) {
   try {
