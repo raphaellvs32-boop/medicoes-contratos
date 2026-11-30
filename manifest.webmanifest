@@ -1,20 +1,27 @@
 {
+  "id": "./",
   "name": "Medições e Contratos",
   "short_name": "Medições",
-  "description": "Medição de fornecedores, contratos e verba: lançamento de BM, farol de vencimento e indicadores.",
+  "description": "Medição de fornecedores, contratos e verba: lançamento de Pedido e FR, farol de vencimento, alertas e relatório da Diretoria.",
   "lang": "pt-BR",
-  "start_url": "./",
+  "dir": "ltr",
+  "start_url": "./#inicio",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#84BD00",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "categories": ["business", "productivity"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Pedido e FR", "url": "./#medicao", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Alertas", "url": "./#alertas", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    { "name": "Lançar Pedido e FR", "short_name": "Lançar", "url": "./?acao=lancar#medicao", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Alertas", "url": "./#alertas", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Contratos", "url": "./#contratos", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Relatório do Diretor", "short_name": "Relatório", "url": "./?acao=relatorio#relatorios", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }
