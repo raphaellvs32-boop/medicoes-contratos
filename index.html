@@ -46,23 +46,67 @@ p { margin: 0; line-height: 1.55; }
 .mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: -0.01em; }
 svg.ic { width: 18px; height: 18px; flex: none; }
 
-/* ---------- Login: tela dividida ---------- */
-.login { min-height: 100dvh; display: grid; grid-template-columns: 1.1fr 1fr; background: var(--bg); }
-.login-art { position: relative; overflow: hidden; background: var(--brand-tint); padding: 48px clamp(24px, 5vw, 72px); display: grid; align-content: space-between; gap: 32px; border-right: 1px solid var(--line); }
-.login-art::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(var(--brand-tint-2) 1px, transparent 1px), linear-gradient(90deg, var(--brand-tint-2) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(160deg, #000 10%, transparent 75%); -webkit-mask-image: linear-gradient(160deg, #000 10%, transparent 75%); }
-.login-art > * { position: relative; }
-.login-art h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; max-width: 15ch; }
-.login-art h2 em { font-style: normal; color: var(--brand-ink); }
-.feat { display: grid; gap: 14px; max-width: 46ch; }
-.feat div { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; font-size: 13px; color: var(--fg-2); }
-.feat i { width: 36px; height: 36px; border-radius: 10px; background: var(--surface); border: 1px solid var(--brand-tint-2); display: grid; place-items: center; color: var(--brand-ink); }
-.feat b { display: block; color: var(--fg); font-weight: 600; margin-bottom: 2px; }
-.login-side { display: grid; place-items: center; padding: 40px 24px; }
-.login-card { width: min(380px, 100%); display: grid; gap: 18px; }
-.login-card h1 { font-size: var(--fs-t); font-weight: 600; letter-spacing: -0.02em; }
+/* ---------- Login S2 · Linhas: painel escuro com linhas de luz + formulário limpo ---------- */
+.login { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, .82fr); background: #fff; }
+.login-art { position: relative; overflow: hidden; isolation: isolate; margin: 12px; border-radius: 28px; padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; color: #fff; background: radial-gradient(120% 90% at 20% 110%, #22320A 0%, #11181F 55%); }
+.login-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.login-art::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(17,24,31,.55), transparent 30%, transparent 55%, rgba(17,24,31,.85)); }
+.login-art .brand { display: flex; align-items: center; gap: 12px; }
+.login-art .brand i { width: 40px; height: 40px; border-radius: 12px; background: var(--brand); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; box-shadow: 0 0 0 6px rgba(132,189,0,.12); }
+.login-art .brand b { display: block; font-size: 15px; } .login-art .brand small { font-size: 12.5px; color: rgba(255,255,255,.55); }
+.login-art h2 { font-size: clamp(36px, 4.2vw, 64px); line-height: 1.02; letter-spacing: -.045em; font-weight: 300; max-width: 13ch; }
+.login-art h2 b { font-weight: 650; color: var(--brand); }
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid rgba(255,255,255,.14); }
+.specs div { padding: 16px 16px 0 0; } .specs div + div { padding-left: 16px; border-left: 1px solid rgba(255,255,255,.14); }
+.specs small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.specs b { display: block; margin-top: 6px; font-size: 14.5px; font-weight: 500; }
+.login-side { display: grid; place-items: center; padding: 40px clamp(24px, 5vw, 72px); }
+.login-card { width: min(400px, 100%); display: grid; gap: 18px; }
+.login-card h1 { font-size: 32px; font-weight: 650; letter-spacing: -.04em; line-height: 1.05; }
+.login-card .saud { font-size: 13px; color: var(--faint); margin-bottom: 8px; }
+.login-card > div > p.cap { font-size: 14px; margin-top: 8px; }
+.login-card .i { height: 52px; border-radius: 14px; font-size: 16px; padding: 0 14px; }
+.login-card .btn.pri, .login-card .go { height: 56px; border-radius: 16px; border: 0; background: var(--fg); color: #fff; font-size: 16px; font-weight: 600; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 14px 28px -16px rgba(24,24,27,.8); transition: transform .2s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease); }
+.login-card .btn.pri:hover { background: var(--fg); box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 18px 32px -14px rgba(95,138,0,.75); }
+.login-card .btn.pri::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(132,189,0,.5) 50%, transparent 70%); transform: translateX(-120%); transition: transform .9s var(--ease); }
+.login-card .btn.pri:hover::before { transform: translateX(120%); }
+.login-card .btn.pri > * { position: relative; }
+.go .arw { width: 18px; height: 18px; fill: none; stroke: var(--brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.go:hover .arw { transform: translateX(4px); }
+.go .spin { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); border-top-color: var(--brand); animation: girar .7s linear infinite; }
+.go.busy .spin { display: block; } .go.busy .arw { display: none; }
+.go .ok { display: none; width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; }
+.login-card .go.done { background: var(--brand); } .go.done .tx, .go.done .spin, .go.done .arw { display: none; } .go.done .ok { display: block; animation: risco .45s .05s var(--ease) forwards; }
+@keyframes risco { to { stroke-dashoffset: 0; } } @keyframes girar { to { transform: rotate(360deg); } }
+.go:disabled { opacity: 1; cursor: progress; }
+.fl { position: relative; }
+.fl input { width: 100%; min-width: 0; height: 60px; padding: 22px 16px 6px; border-radius: 16px; border: 1px solid var(--line); background: #fff; font-size: 16px; outline: none; transition: border-color .25s var(--ease), box-shadow .25s var(--ease); }
+.fl input.pw { padding-right: 92px; }
+.fl label { position: absolute; left: 17px; top: 20px; font-size: 15px; color: var(--faint); pointer-events: none; transform-origin: 0 0; transition: transform .25s var(--ease), color .25s var(--ease); }
+.fl input:focus + label, .fl input:not(:placeholder-shown) + label { transform: translateY(-11px) scale(.76); color: var(--muted); }
+.fl input:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(132,189,0,.16); }
+.fl input:focus + label { color: var(--brand-ink); }
+.fl input[aria-invalid="true"] { border-color: var(--red); box-shadow: 0 0 0 4px rgba(210,59,59,.1); animation: tremer .35s var(--ease); }
+@keyframes tremer { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.fl .eye { position: absolute; right: 8px; top: 10px; height: 40px; padding: 0 12px; border: 0; background: transparent; border-radius: 11px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.fl .eye:hover { background: var(--sunken); color: var(--fg); }
+.caps { display: block; margin-top: 6px; font-size: 12px; color: var(--yellow-ink); }
+.lg-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px; color: var(--muted); }
+.lg-line .lnk { all: unset; cursor: pointer; color: var(--brand-ink); font-weight: 600; font-size: 13.5px; } .lg-line .lnk:hover { text-decoration: underline; text-underline-offset: 3px; } .lg-line .lnk:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.lg-info { font-size: 13.5px; line-height: 1.5; padding: 12px 14px; border-radius: 14px; background: #E8F1F5; color: #1F4E62; }
+.lg-help { font-size: 12.5px; color: var(--faint); line-height: 1.55; display: flex; gap: 10px; align-items: flex-start; }
+.lg-help svg { flex: none; width: 16px; height: 16px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .hint { background: var(--sunken); border-radius: var(--r); padding: 10px 12px; font-size: var(--fs-cap); color: var(--fg-2); }
-.err { color: var(--red); font-size: var(--fs-cap); min-height: 1em; }
-@media (max-width: 860px) { .login { grid-template-columns: 1fr; } .login-art { padding: 28px 20px; border-right: 0; border-bottom: 1px solid var(--line); } .login-art .feat { display: none; } .login-art h2 { font-size: 26px; } }
+.err { color: var(--red); font-size: 13px; min-height: 1em; }
+.err:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) { .login:not([hidden]) .rise { animation: subir .9s var(--ease) both; } .login .rise.d1 { animation-delay: .08s; } .login .rise.d2 { animation-delay: .16s; } @keyframes subir { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } } }
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .login-art { margin: 8px 8px 0; min-height: 340px; padding: 22px 20px; border-radius: 24px; gap: 28px; }
+  .login-art h2 { font-size: 32px; } .specs { margin-top: 18px; } .specs div { padding-top: 12px; } .specs b { font-size: 12.5px; }
+  .login-side { padding: 28px 16px calc(28px + env(safe-area-inset-bottom, 0px)); place-items: start center; }
+  .login-card h1 { font-size: 28px; }
+}
 
 .logo { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff; display: grid; place-items: center; flex: none; box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
@@ -328,18 +372,91 @@ textarea.i { min-height: 64px; resize: vertical; }
 @media (max-width: 900px) { .nav button.navbtn { margin-top: 0; flex: none; } }
 @media (prefers-reduced-motion: no-preference) { .drawer:not([hidden]) .drawer-panel { animation: entra .35s var(--ease) both; } @keyframes entra { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } } }
 @media print { .side, .topline { position: static; } .nav, .toolbar, .actions, .pager, .me { display: none !important; } .shell { grid-template-columns: 1fr; } }
+
+/* ---------- Relatório do Diretor: folhas A4, imprime/salva em PDF ---------- */
+.rel { position: fixed; inset: 0; z-index: 90; overflow: auto; background: #EEF1F4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rel-bar { position: sticky; top: 0; z-index: 2; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.rel-bar .in { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rel-bar h2 { font-size: 15px; margin-right: auto; } .rel-bar h2 small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.rel-tip { max-width: 1100px; margin: 10px auto 0; padding: 0 16px; font-size: 12.5px; color: var(--muted); }
+.rp-sheets { display: grid; justify-items: center; gap: 24px; padding: 20px 16px 56px; }
+.rp-page { width: 210mm; height: 297mm; background: #fff; color: #1C2630; position: relative; padding: 16mm 16mm 18mm; overflow: hidden; display: flex; flex-direction: column; gap: 6mm; box-shadow: 0 1px 2px rgba(28,38,48,.06), 0 24px 48px -28px rgba(28,38,48,.3); font-family: var(--font); }
+.rp-page h2 { font-size: 12pt; letter-spacing: -.01em; }
+.rp-foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #8A95A1; border-top: 1px solid #E6EBEF; padding-top: 2.5mm; }
+.rp-draft { margin: -16mm -16mm 0; padding: 2.2mm 16mm; background: #FFF4DC; color: #7A5410; font-size: 8pt; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.rel.final .rp-draft { display: none; }
+.rp-mast { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; padding-bottom: 5mm; border-bottom: 2px solid #1C2630; }
+.rp-logo { display: flex; align-items: center; gap: 3mm; }
+.rp-logo i { width: 11mm; height: 11mm; border-radius: 3mm; background: #84BD00; color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 8pt; }
+.rp-logo b { display: block; font-size: 10.5pt; } .rp-logo small { font-size: 8pt; color: #5F6B79; }
+.rp-meta { text-align: right; font-size: 8pt; color: #5F6B79; line-height: 1.55; } .rp-meta b { color: #1C2630; font-weight: 600; }
+.rp-kicker { font-size: 8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5F8A00; }
+.rp-lead { font-size: 21pt; line-height: 1.15; letter-spacing: -.03em; font-weight: 650; margin: 2mm 0 0; }
+.rp-lead mark { background: linear-gradient(180deg, transparent 60%, #EEF6DD 60%); color: inherit; } .rp-lead .bad { color: #C0392B; }
+.rp-sub { font-size: 10pt; line-height: 1.6; color: #5F6B79; margin: 3mm 0 0; } .rp-sub b { color: #1C2630; font-weight: 600; }
+.rp-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.rp-kpi { border: 1px solid #E6EBEF; border-radius: 3mm; padding: 3.5mm 4mm; }
+.rp-kpi small { display: block; font-size: 7.5pt; color: #5F6B79; } .rp-kpi b { display: block; font-size: 16pt; letter-spacing: -.03em; margin: 1.5mm 0 1mm; font-weight: 700; font-variant-numeric: tabular-nums; } .rp-kpi span { font-size: 7.5pt; }
+.rp-up { color: #C0392B; } .rp-dn { color: #5F8A00; }
+.rp-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; margin-bottom: 2.5mm; } .rp-h p { font-size: 8pt; color: #5F6B79; }
+.rp-chart svg { width: 100%; height: auto; display: block; } .rp-chart text { font-family: var(--font); }
+.rp-leg { display: flex; gap: 5mm; font-size: 7.5pt; color: #5F6B79; margin-top: 1.5mm; }
+.rp-leg i { display: inline-block; width: 3mm; height: 3mm; border-radius: .8mm; margin-right: 1.5mm; vertical-align: -.4mm; } .rp-leg i.ln { height: .6mm; width: 5mm; border-radius: 0; background: #A9B4BF; vertical-align: .8mm; }
+.rp-tipos { display: flex; height: 7mm; border-radius: 2mm; overflow: hidden; background: #E6EBEF; }
+.rp-tipos div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 7.5pt; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.rp-tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 2mm; font-size: 7.5pt; color: #5F6B79; } .rp-tl b { display: block; color: #1C2630; font-size: 9pt; }
+.rp-page table { width: 100%; border-collapse: collapse; font-size: 8pt; }
+.rp-page th { text-align: left; font-size: 7pt; font-weight: 600; color: #8A95A1; text-transform: uppercase; letter-spacing: .05em; padding: 0 2mm 1.8mm; border-bottom: 1px solid #D4DCE3; }
+.rp-page td { padding: 1.45mm 2mm; border-bottom: 1px solid #E6EBEF; vertical-align: middle; }
+.rp-page td.r, .rp-page th.r { text-align: right; white-space: nowrap; } .rp-page td.nw { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rp-page td .s { display: block; font-size: 7pt; color: #8A95A1; margin-top: .4mm; }
+.rp-mono { font-family: var(--mono); font-size: 7.5pt; }
+.rp-dot { display: inline-flex; align-items: center; gap: 1.5mm; white-space: nowrap; } .rp-dot::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: currentColor; }
+.c-v { color: #7A1E14; } .c-r { color: #C0392B; } .c-a { color: #9A6A12; } .c-g { color: #5F8A00; }
+.rp-vb { display: inline-block; width: 11mm; height: 1.4mm; border-radius: 1mm; background: #E6EBEF; vertical-align: middle; margin-right: 1.5mm; overflow: hidden; } .rp-vb i { display: block; height: 100%; }
+.rp-delta { display: inline-block; padding: .6mm 2mm; border-radius: 9mm; font-size: 7.5pt; font-weight: 600; } .rp-delta.rp-dn { background: #EEF6DD; } .rp-delta.rp-up { background: #FBEAE7; }
+.rp-farol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.rp-fz { border-radius: 3mm; padding: 3mm 3.5mm; } .rp-fz small { font-size: 7.5pt; font-weight: 600; display: block; } .rp-fz b { font-size: 18pt; letter-spacing: -.03em; display: block; margin-top: .5mm; } .rp-fz span { font-size: 7pt; color: #5F6B79; }
+.rp-fstack { display: flex; height: 3mm; border-radius: 2mm; overflow: hidden; margin-top: 3mm; }
+.rp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.rp-aging div { display: grid; grid-template-columns: 24mm 1fr 26mm; gap: 2mm; align-items: center; font-size: 8pt; margin-bottom: 1.8mm; }
+.rp-aging s { height: 3mm; border-radius: 1mm; background: #E6EBEF; position: relative; overflow: hidden; text-decoration: none; } .rp-aging s i { position: absolute; inset: 0 auto 0 0; } .rp-aging b { text-align: right; font-weight: 600; }
+.rp-dec { display: grid; gap: 3mm; }
+.rp-dc { border: 1px solid #D4DCE3; border-left: 1.2mm solid var(--c); border-radius: 2.5mm; padding: 3mm 4mm; display: grid; grid-template-columns: 1fr 42mm; gap: 4mm; }
+.rp-dc small { font-size: 7.5pt; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: .06em; } .rp-dc h3 { margin: .8mm 0 1mm; font-size: 10pt; } .rp-dc p { font-size: 8pt; color: #5F6B79; line-height: 1.5; }
+.rp-opt { display: grid; gap: 1.6mm; align-content: start; font-size: 7.5pt; color: #5F6B79; }
+.rp-opt span::before { content: ""; display: inline-block; width: 2.8mm; height: 2.8mm; border: 1px solid #8A95A1; border-radius: .6mm; margin-right: 1.8mm; vertical-align: -.5mm; }
+.rp-obs { display: grid; gap: 7mm; } .rp-obs i { display: block; border-bottom: 1px solid #D4DCE3; }
+.rp-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: auto; padding-top: 6mm; }
+.rp-sign div { border-top: 1px solid #1C2630; padding-top: 2mm; font-size: 8pt; color: #5F6B79; } .rp-sign b { display: block; color: #1C2630; font-size: 9pt; }
+.rp-note { font-size: 7.5pt; color: #8A95A1; line-height: 1.5; }
+.rp-empty { font-size: 9pt; color: #5F6B79; padding: 3mm 0; }
+.rel-cta { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; border-radius: var(--r-lg); background: linear-gradient(120deg, #11181F, #22320A); color: #fff; }
+.rel-cta i { width: 44px; height: 44px; border-radius: 12px; background: rgba(132,189,0,.18); color: var(--brand); display: grid; place-items: center; }
+.rel-cta i svg { width: 22px; height: 22px; } .rel-cta b { display: block; font-size: 16px; } .rel-cta span { font-size: 13px; color: rgba(255,255,255,.7); }
+.rel-cta .btn.pri { border: 0; }
+@media (max-width: 860px) { .rp-sheets { padding: 12px 0 40px; gap: 12px; } .rp-page { zoom: var(--z, .45); } .rel-bar h2 small { display: none; } .rel-cta { grid-template-columns: auto 1fr; } .rel-cta .btn { grid-column: 1 / -1; } }
+@media print {
+  @page { size: A4; margin: 0; }
+  body.rel-on > :not(#v-rel) { display: none !important; }
+  body.rel-on, body.rel-on #v-rel { background: #fff; }
+  body.rel-on #v-rel { position: static; overflow: visible; }
+  body.rel-on .rel-bar, body.rel-on .rel-tip { display: none !important; }
+  body.rel-on .rp-sheets { display: block; padding: 0; }
+  body.rel-on .rp-page { box-shadow: none; zoom: 1 !important; break-after: page; page-break-after: always; margin: 0; }
+  body.rel-on .rp-page:last-child { break-after: auto; page-break-after: auto; }
+}
 </style>
 </head>
 <body>
 
 <section class="login" id="v-login" hidden>
-  <div class="login-art">
-    <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 17l3.5-4.5"/><path d="M12 6v1.5M6.3 9.3l1 1M17.7 9.3l-1 1"/></svg></span><div class="nm"><small>Gestão de Contratos</small><b>Medições e Contratos</b></div></div>
-    <h2>Medição de fornecedores, contratos e verba <em>no mesmo lugar.</em></h2>
-    <div class="feat">
-      <div><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5"/></svg></i><span><b>Lançamento do BM</b>Contrato, pedido, FR e NF com validação na hora.</span></div>
-      <div><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a5 5 0 0 1 5 5v4l2 3H5l2-3V8a5 5 0 0 1 5-5zM10 19a2 2 0 0 0 4 0"/></svg></i><span><b>Farol de vencimento</b>Amarelo a 90 dias, vermelho a 60 dias do fim do contrato.</span></div>
-      <div><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></i><span><b>Acesso por perfil</b>Cada usuário vê e altera só o que foi liberado.</span></div>
+  <div class="login-art" aria-hidden="true">
+    <canvas id="lg-cv"></canvas>
+    <div class="brand rise"><i>MED</i><div><b>Medições e Contratos</b><small>Suprimentos · uso interno</small></div></div>
+    <div>
+      <h2 class="rise d1">Cada medição no prazo. <b>Cada contrato sob controle.</b></h2>
+      <div class="specs rise d2"><div><small>Farol</small><b>90 e 60 dias</b></div><div><small>Verba</small><b>Tempo real</b></div><div><small>Diretoria</small><b>Relatório PDF</b></div></div>
     </div>
   </div>
   <div class="login-side">
@@ -351,13 +468,15 @@ textarea.i { min-height: 64px; resize: vertical; }
       <button class="btn pri" type="submit">Conectar</button>
       <p class="hint">Use só a chave <b>anon public</b>. A chave <b>service_role</b> nunca deve ser colada aqui.</p>
     </form>
-    <form class="login-card" id="f-login" hidden autocomplete="on" novalidate>
-      <div><h1>Entrar</h1><p class="cap muted">Use seu e-mail e a senha cadastrada no sistema.</p></div>
-      <div class="f"><label for="lg-user">E-mail</label><input class="i" id="lg-user" type="email" autocomplete="username" required></div>
-      <div class="f"><label for="lg-pass">Senha</label><input class="i" id="lg-pass" type="password" autocomplete="current-password" required></div>
+    <form class="login-card rise d1" id="f-login" hidden autocomplete="on" novalidate>
+      <div><div class="saud" id="lg-saud">Olá</div><h1>Bem-vindo de volta</h1><p class="cap muted">Entre com o e-mail e a senha que o administrador cadastrou.</p></div>
+      <div class="fl"><input id="lg-user" type="email" autocomplete="username" inputmode="email" placeholder=" " required><label for="lg-user">E-mail corporativo</label></div>
+      <div><div class="fl"><input id="lg-pass" class="pw" type="password" autocomplete="current-password" placeholder=" " required><label for="lg-pass">Senha</label><button type="button" class="eye" id="lg-eye" aria-pressed="false" aria-controls="lg-pass">Mostrar</button></div><span class="caps" id="lg-caps" hidden>Caps Lock está ligado.</span></div>
+      <div class="lg-line"><button type="button" class="lnk" id="b-ir-cadastro">Solicitar acesso</button><button type="button" class="lnk" id="lg-esq">Esqueci a senha</button></div>
+      <div class="lg-info" id="lg-info" hidden></div>
       <div class="err" id="lg-err" role="alert"></div>
-      <button class="btn pri" type="submit" id="lg-btn">Entrar</button>
-      <p class="cap muted">Recebeu uma senha provisória? Entre com ela: o sistema pede para criar a sua senha. Sem acesso? <button class="link" type="button" id="b-ir-cadastro">Solicitar acesso</button></p>
+      <button class="btn pri go" type="submit" id="lg-btn"><span class="spin" aria-hidden="true"></span><span class="tx">Entrar</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+      <div class="lg-help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Primeiro acesso? Use a senha temporária que você recebeu. O sistema pede uma senha nova logo depois.</span></div>
     </form>
     <form class="login-card" id="f-cadastro" hidden novalidate>
       <div><h1>Solicitar acesso</h1><p class="cap muted">Crie seu login. O acesso fica bloqueado até o administrador liberar.</p></div>
@@ -401,6 +520,16 @@ textarea.i { min-height: 64px; resize: vertical; }
     <div class="seg drawer-tabs" role="group" aria-label="Tipo de lançamento"><button type="button" data-aba="novo">Novo lançamento</button><button type="button" data-aba="fr">Informar FR</button></div>
     <div class="drawer-body" id="dw-body"></div>
   </aside>
+</div>
+<div class="rel" id="v-rel" hidden role="dialog" aria-modal="true" aria-labelledby="rel-tt">
+  <div class="rel-bar"><div class="in">
+    <button class="btn sm" type="button" id="rel-voltar">← Voltar</button>
+    <h2 id="rel-tt">Relatório do Diretor<small id="rel-sub"></small></h2>
+    <div class="seg" role="group" aria-label="Situação do relatório"><button type="button" id="rel-rasc" aria-pressed="true">Rascunho</button><button type="button" id="rel-final" aria-pressed="false">Versão final</button></div>
+    <button class="btn pri" type="button" id="rel-pdf"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar PDF</button>
+  </div></div>
+  <p class="rel-tip">Ao clicar em <b>Baixar PDF</b>, escolha <b>“Salvar como PDF”</b> como destino. O arquivo sai em A4, pronto para enviar ao Diretor.</p>
+  <div class="rp-sheets" id="rel-sheets"></div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -1250,6 +1379,7 @@ PAGES.alertas = (main) => {
 
 /* ---------- Relatórios ---------- */
 PAGES.relatorios = (main) => {
+  main.append(cartaoRelatorio());
   const opts = [['mensal', 'Mês a mês'], ['projetos', 'Projetos'], ['fornecedores', 'Fornecedores'], ['pendencias', 'Pendências']];
   main.append(h('div', { class: 'pagehead' }, h('div', null, h('h2', null, 'Relatórios'), h('p', null, 'Até 10 itens por relatório. Acumulado do ano = janeiro até ' + D.k.mes_ref + ', comparado ao mesmo período do ano anterior.'))),
     h('div', { class: 'seg', role: 'group', 'aria-label': 'Relatório' }, opts.map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(UI.rel === k), onclick: () => { UI.rel = k; render(); } }, t))));
@@ -1546,11 +1676,18 @@ $('#b-ir-login').addEventListener('click', () => { ESTADO = 'login'; render(); }
 $('#f-login').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const email = $('#lg-user').value.trim().toLowerCase(), s = $('#lg-pass').value;
-  if (!email || !s) { $('#lg-err').textContent = 'Informe e-mail e senha.'; return; }
-  $('#lg-btn').disabled = true; $('#lg-err').textContent = '';
-  try { await q(SB.auth.signInWithPassword({ email, password: s })); $('#lg-pass').value = ''; if (!location.hash) history.replaceState(null, '', '#inicio'); await entrarComSessao(true); }
-  catch (e) { $('#lg-err').textContent = msgErro(e); }
-  finally { $('#lg-btn').disabled = false; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('#lg-err').textContent = 'Confira o e-mail digitado.'; $('#lg-user').setAttribute('aria-invalid', 'true'); $('#lg-user').focus(); return; }
+  if (!s) { $('#lg-err').textContent = 'Digite sua senha.'; $('#lg-pass').setAttribute('aria-invalid', 'true'); $('#lg-pass').focus(); return; }
+  const bt = $('#lg-btn'), tx = bt.querySelector('.tx');
+  bt.disabled = true; bt.classList.add('busy'); tx.textContent = 'Verificando…'; $('#lg-err').textContent = ''; $('#lg-info').hidden = true;
+  try {
+    await q(SB.auth.signInWithPassword({ email, password: s }));
+    bt.classList.remove('busy'); bt.classList.add('done'); $('#lg-pass').value = '';
+    await new Promise((r) => setTimeout(r, 420));
+    if (!location.hash) history.replaceState(null, '', '#inicio'); await entrarComSessao(true);
+  }
+  catch (e) { $('#lg-err').textContent = msgErro(e); const p = $('#lg-pass'); p.removeAttribute('aria-invalid'); void p.offsetWidth; p.setAttribute('aria-invalid', 'true'); p.select(); }
+  finally { bt.disabled = false; bt.classList.remove('busy', 'done'); tx.textContent = 'Entrar'; }
 });
 $('#f-cadastro').addEventListener('submit', async (ev) => {
   ev.preventDefault();
@@ -1567,7 +1704,176 @@ $('#f-cadastro').addEventListener('submit', async (ev) => {
   } catch (e) { err.textContent = msgErro(e); }
   finally { $('#cd-btn').disabled = false; }
 });
-async function sair() { await cancelarAoVivo(); try { await SB.auth.signOut(); } catch (e) {} PERFIL = null; DB = { params: { ...PARAMS_PADRAO }, contratos: [], medicoes: [], historico: [], perfis: [], log: [], carregado_em: null }; ESTADO = 'login'; render(); }
+
+/* ===================== Tela de entrada: linhas animadas, senha, Caps Lock ===================== */
+(() => {
+  const pw = $('#lg-pass'), eye = $('#lg-eye');
+  eye.addEventListener('click', () => { const v = pw.type === 'password'; pw.type = v ? 'text' : 'password'; eye.setAttribute('aria-pressed', String(v)); eye.textContent = v ? 'Ocultar' : 'Mostrar'; pw.focus(); });
+  const caps = (e) => { if (e.getModifierState) $('#lg-caps').hidden = !e.getModifierState('CapsLock'); };
+  pw.addEventListener('keyup', caps); pw.addEventListener('keydown', caps);
+  ['#lg-user', '#lg-pass'].forEach((s) => $(s).addEventListener('input', (e) => e.target.removeAttribute('aria-invalid')));
+  $('#lg-esq').addEventListener('click', () => { const i = $('#lg-info'); i.textContent = 'Peça ao administrador para redefinir sua senha em Configurações › Pessoas. Você recebe uma senha temporária e cria a sua no primeiro acesso.'; i.hidden = false; });
+  const hr = new Date().getHours(); $('#lg-saud').textContent = hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite';
+  const tela = $('#v-login'), cv = $('#lg-cv'), cx = cv.getContext('2d'), calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, ativo = false;
+  function tam() { const R = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * R; cv.height = H * R; cx.setTransform(R, 0, 0, R, 0, 0); }
+  function quadro(ts) {
+    if (tela.hidden || document.hidden) { ativo = false; return; }
+    cx.clearRect(0, 0, W, H);
+    const N = 34;
+    for (let i = 0; i < N; i++) {
+      const k = i / (N - 1), y0 = H * (.18 + k * .62), amp = 26 + 60 * Math.sin(k * Math.PI), ph = ts * .00018 + k * 2.4, a = .1 + .6 * Math.pow(Math.sin(k * Math.PI), 2);
+      const g = cx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, 'rgba(132,189,0,0)'); g.addColorStop(.35, 'rgba(132,189,0,' + a + ')'); g.addColorStop(.75, 'rgba(95,168,160,' + a * .7 + ')'); g.addColorStop(1, 'rgba(132,189,0,0)');
+      cx.strokeStyle = g; cx.lineWidth = i % 6 === 0 ? 1.6 : 1; cx.beginPath();
+      for (let x = -10; x <= W + 10; x += 8) { const u = x / W, y = y0 + Math.sin(u * 5.2 + ph) * amp * .5 + Math.sin(u * 2.1 - ph * 1.3 + k * 3) * amp * .55 - (u - .5) * 60 * k; x === -10 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
+      cx.stroke();
+    }
+    if (calma) { ativo = false; return; }
+    requestAnimationFrame(quadro);
+  }
+  function iniciar() { if (ativo || tela.hidden || document.hidden) return; ativo = true; tam(); requestAnimationFrame(quadro); }
+  new MutationObserver(iniciar).observe(tela, { attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('visibilitychange', iniciar);
+  addEventListener('resize', () => { if (!tela.hidden) tam(); });
+  iniciar();
+})();
+
+/* ===================== Relatório do Diretor (A4 → PDF) ===================== */
+const REL = { final: false };
+function relDados() {
+  const k = D.k, ano = k.ano, mm = +k.mm, anoA = String(+ano - 1);
+  const idx = new Map(D.mensal.map((r) => [r.mes, r]));
+  const serie = (a) => Array.from({ length: mm }, (_, i) => (idx.get(a + '-' + String(i + 1).padStart(2, '0') + '-01') || { total: 0 }).total);
+  const tipos = { Opex: 0, Capex: 0, Spot: 0, Demais: 0 };
+  D.mensal.filter((r) => r.mes.slice(0, 4) === ano && +r.mes.slice(5, 7) <= mm).forEach((r) => { tipos.Opex += r.opex; tipos.Capex += r.capex; tipos.Spot += r.spot; tipos.Demais += r.demais; });
+  const top = D.projetos.slice(0, 6), pos = new Map(top.map((p, i) => [p.nome, i])), sp = top.map(() => Array(mm).fill(0));
+  for (const r of D.med) { const i = pos.get(r.projeto); if (i == null || r.mes.slice(0, 4) !== ano) continue; const m = +r.mes.slice(5, 7); if (m <= mm) sp[i][m - 1] += r.valor; }
+  const forn = d3.rollups(D.pend, (v) => ({ valor: d3.sum(v, (x) => x.valor), linhas: v.length }), (x) => x.fornecedor).map(([nome, o]) => ({ nome, ...o })).sort((a, b) => b.valor - a.valor).slice(0, 5);
+  return { k, P: DB.params, ano, mm, anoA, s26: serie(ano), s25: serie(anoA), tipos, projetos: top.map((p, i) => ({ ...p, serie: sp[i] })), ct: D.ct, aging: D.aging, forn };
+}
+function relMontar() {
+  const R = relDados(), { k, P, ano, mm, anoA } = R;
+  const f0 = (v) => n0(v), f1 = (v) => n1(v);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const cap = (s) => String(s || '—').toLowerCase().replace(/(^|[\s\-/(])([a-zà-ú])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Ltda|Epp|Me|Eireli|Sa)\b/gi, (m) => m.toUpperCase());
+  const dBR = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '—';
+  const MESL = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const mesNome = MESL[mm - 1], mesAntNome = MESL[(mm + 10) % 12];
+  const emit = dBR(hojeISO());
+  const cnt = { v: k.vencidos, r: k.vermelho, a: k.amarelo, g: k.verde };
+  const cor = (c) => c.cor === 'vencido' ? 'v' : c.cor === 'vermelho' ? 'r' : c.cor === 'amarelo' ? 'a' : 'g';
+  const prazo = R.ct.filter((c) => c.cor === 'vencido' || c.cor === 'vermelho').sort((a, b) => a.dias - b.dias);
+  const verba90 = R.ct.filter((c) => c.pct >= P.verba2).sort((a, b) => b.pct - a.pct);
+  const acaba = R.ct.filter((c) => c.acaba_antes && c.pct < 100).sort((a, b) => a.meses_verba - b.meses_verba);
+  const varMes = k.var_mes, varYtd = k.var_ytd, atencao = cnt.v + cnt.r;
+  const p3 = R.aging[2].valor + R.aging[3].valor + R.aging[4].valor, p3q = R.aging[2].qtd + R.aging[3].qtd + R.aging[4].qtd;
+  const prazoTxt = (c) => c.dias < 0 ? `<span class="rp-dot c-v">vencido há ${-c.dias} d</span>` : c.dias === 0 ? '<span class="rp-dot c-r">vence hoje</span>' : `<span class="rp-dot c-${cor(c)}">${c.dias} dias</span>`;
+  const vbar = (p) => `<span class="rp-vb"><i style="width:${Math.min(100, p)}%;background:${p >= 100 ? '#C0392B' : p >= P.verba2 ? '#D99A2B' : '#84BD00'}"></i></span>${f1(p)}%`;
+  const ctRow = (c, extra) => `<tr><td class="rp-mono">${esc(c.contrato)}</td><td>${esc(cap(c.fornecedor))}<span class="s">${esc(cap(c.servico))}</span></td><td class="nw">${dBR(c.fim)}</td>${extra(c)}<td class="r ${c.saldo < 0 ? 'rp-up' : ''}">${brl(c.saldo)}</td></tr>`;
+  // gráfico do ano
+  const grafico = () => {
+    const W = 680, H = 210, L = 34, B = 26, T = 18, n = R.s26.length, mx = Math.max(5e5, Math.ceil(Math.max(...R.s26, ...R.s25) / 5e5) * 5e5);
+    const x = (i) => L + (W - L - 6) * (i + .5) / n, bw = (W - L - 6) / n * .56, y = (v) => T + (H - T - B) * (1 - v / mx);
+    let g = '';
+    for (let v = 0; v <= mx; v += 5e5) g += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#E6EBEF"/><text x="${L - 4}" y="${y(v) + 3}" text-anchor="end" font-size="8" fill="#8A95A1">${v ? f1(v / 1e6) + ' mi' : '0'}</text>`;
+    R.s26.forEach((v, i) => { const last = i === n - 1; g += `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${Math.max(0, y(0) - y(v))}" rx="3" fill="${last ? '#5F8A00' : '#84BD00'}"/><text x="${x(i)}" y="${y(v) - 4}" text-anchor="middle" font-size="7.5" font-weight="${last ? 700 : 500}" fill="#1C2630">${f0(v / 1e3)}</text><text x="${x(i)}" y="${H - 9}" text-anchor="middle" font-size="8" fill="#5F6B79">${MES[i]}</text>`; });
+    if (R.s25.some((v) => v > 0)) { g += `<polyline fill="none" stroke="#A9B4BF" stroke-width="1.6" stroke-dasharray="4 3" points="${R.s25.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`; R.s25.forEach((v, i) => { g += `<circle cx="${x(i)}" cy="${y(v)}" r="2" fill="#fff" stroke="#A9B4BF" stroke-width="1.2"/>`; }); }
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Valor medido por mês em ${ano} comparado a ${anoA}">${g}</svg>`;
+  };
+  const spark = (s) => { const mx = Math.max(...s, 1), w = 60, hh = 16; return `<svg viewBox="0 0 ${w} ${hh}" width="22mm" height="6mm" aria-hidden="true"><polyline fill="none" stroke="#84BD00" stroke-width="1.6" stroke-linejoin="round" points="${s.map((v, i) => (i * w / Math.max(1, s.length - 1)).toFixed(1) + ',' + (hh - 1 - v / mx * (hh - 3)).toFixed(1)).join(' ')}"/></svg>`; };
+  const paginas = [];
+  const draft = `<div class="rp-draft"><span>Rascunho — pendente de validação e aval do Diretor</span><span>Uso interno</span></div>`;
+  const folha = (html) => paginas.push(html);
+  const tTot = d3.sum(Object.values(R.tipos)) || 1, tipos = Object.entries(R.tipos);
+  folha(`<div class="rp-mast"><div class="rp-logo"><i>MED</i><div><b>Relatório Executivo de Medições e Contratos</b><small>Medição de fornecedores (custo) · Suprimentos</small></div></div>
+    <div class="rp-meta">Competência <b>${mesNome}/${ano}</b><br>Emitido em <b>${emit}</b><br>Para <b>Diretoria</b><br>Preparado por <b>${esc(PERFIL.nome || PERFIL.email)}</b></div></div>
+  <div><div class="rp-kicker">Sumário executivo</div>
+    <h1 class="rp-lead">Medimos <mark>${brlK(k.medido_mes)}</mark> em ${mesNome}${atencao ? `, e <span class="bad">${atencao} contrato${atencao > 1 ? 's' : ''}</span> pede${atencao > 1 ? 'm' : ''} ação de prazo.` : ', sem contratos vencidos ou vencendo em até ' + P.vermelho + ' dias.'}</h1>
+    <p class="rp-sub">O valor ficou <b>${varMes == null ? 'sem base de comparação' : f1(Math.abs(varMes)) + '% ' + (varMes < 0 ? 'abaixo' : 'acima')}</b> de ${mesAntNome}. No acumulado de janeiro a ${mesNome} somamos <b>${brlK(k.ytd)}</b>${varYtd == null ? '' : ', ' + pct(varYtd) + ' sobre o mesmo período de ' + anoA}. <b>${cnt.v} contrato(s) já venceram</b> e seguem como vigentes, <b>${cnt.r} vencem em até ${P.vermelho} dias</b>, e <b>${k.estouradas} já passaram de 100% da verba</b>. Há <b>${brlK(k.pend_valor)}</b> em medições com processo pendente, ${brlK(p3)} delas paradas há 3 meses ou mais.</p></div>
+  <div class="rp-kpis">
+    <div class="rp-kpi"><small>Medido em ${MES[mm - 1]}/${ano}</small><b>${brlK(k.medido_mes)}</b><span class="${varMes > 0 ? 'rp-up' : 'rp-dn'}">${pct(varMes)} vs ${MES[(mm + 10) % 12]}</span></div>
+    <div class="rp-kpi"><small>Acumulado jan–${MES[mm - 1]}</small><b>${brlK(k.ytd)}</b><span class="${varYtd > 0 ? 'rp-up' : 'rp-dn'}">${pct(varYtd)} vs ${anoA}</span></div>
+    <div class="rp-kpi"><small>Saldo dos vigentes</small><b>${brlK(k.saldo_ct)}</b><span style="color:#5F6B79">${k.ct_vigentes} contratos · ${brlK(k.valor_ct)}</span></div>
+    <div class="rp-kpi"><small>Processo pendente</small><b>${brlK(k.pend_valor)}</b><span class="rp-up">${brlK(p3)} há 3+ meses</span></div>
+  </div>
+  <div class="rp-chart"><div class="rp-h"><h2>Valor medido mês a mês</h2><p>R$ mil · jan–${MES[mm - 1]}/${ano}</p></div>${grafico()}
+    <div class="rp-leg"><span><i style="background:#84BD00"></i>${ano}</span><span><i class="ln"></i>${anoA}, mesmo mês</span></div></div>
+  <div><div class="rp-h"><h2>Composição do ano por tipo de projeto</h2><p>jan–${MES[mm - 1]}/${ano}</p></div>
+    <div class="rp-tipos">${tipos.map(([, v], i) => `<div style="width:${v / tTot * 100}%;background:${['#84BD00', '#2F6F8A', '#D99A2B', '#A9B4BF'][i]}">${v / tTot > .08 ? f0(v / tTot * 100) + '%' : ''}</div>`).join('')}</div>
+    <div class="rp-tl">${tipos.map(([nm, v]) => `<span>${nm}<b>${brlK(v)}</b></span>`).join('')}</div></div>`);
+  folha(`<div><div class="rp-h"><h2>Onde o dinheiro foi</h2><p>Os ${R.projetos.length} projetos que mais mediram · jan–${MES[mm - 1]}</p></div>
+    ${R.projetos.length ? `<table><thead><tr><th>Projeto</th><th>Tendência ${ano}</th><th class="r">Acumulado ${ano}</th><th class="r">Mesmo período ${anoA}</th><th class="r">Variação</th></tr></thead><tbody>
+    ${R.projetos.map((p) => `<tr><td><b>${esc(p.nome)}</b></td><td>${spark(p.serie)}</td><td class="r"><b>${brlK(p.ytd)}</b></td><td class="r">${brlK(p.ant)}</td><td class="r"><span class="rp-delta ${p.var > 0 ? 'rp-up' : 'rp-dn'}">${p.var == null ? 'novo' : pct(p.var)}</span></td></tr>`).join('')}</tbody></table>` : '<p class="rp-empty">Sem medições no ano.</p>'}</div>
+  <div><div class="rp-h"><h2>Farol de vencimento dos ${k.ct_vigentes} contratos vigentes</h2><p>posição em ${emit}</p></div>
+    <div class="rp-farol">
+      <div class="rp-fz" style="background:#F6E6E3"><small class="c-v">Vencidos</small><b>${cnt.v}</b><span>passaram do fim e seguem vigentes</span></div>
+      <div class="rp-fz" style="background:#FBEAE7"><small class="c-r">Vermelho</small><b>${cnt.r}</b><span>vencem em até ${P.vermelho} dias</span></div>
+      <div class="rp-fz" style="background:#FDF5E6"><small class="c-a">Amarelo</small><b>${cnt.a}</b><span>vencem em ${P.vermelho + 1} a ${P.amarelo} dias</span></div>
+      <div class="rp-fz" style="background:#F5FAEB"><small class="c-g">Verde</small><b>${cnt.g}</b><span>mais de ${P.amarelo} dias</span></div></div>
+    <div class="rp-fstack">${[['v', '#7A1E14'], ['r', '#C0392B'], ['a', '#D99A2B'], ['g', '#84BD00']].map(([c, cl]) => `<i style="width:${cnt[c] / Math.max(1, k.ct_vigentes) * 100}%;background:${cl}"></i>`).join('')}</div></div>
+  <div><div class="rp-h"><h2>Verba que acaba antes do prazo</h2><p>no ritmo médio dos últimos 6 meses · ${acaba.length} contrato(s)</p></div>
+    ${acaba.length ? `<table><thead><tr><th>Contrato</th><th>Fornecedor · serviço</th><th class="r">Verba usada</th><th class="r">Meses de verba</th><th class="r">Meses de prazo</th></tr></thead><tbody>
+    ${acaba.slice(0, 6).map((c) => `<tr><td class="rp-mono">${esc(c.contrato)}</td><td>${esc(cap(c.fornecedor))}<span class="s">${esc(cap(c.servico))}</span></td><td class="r">${f1(c.pct)}%</td><td class="r rp-up"><b>${f1(c.meses_verba)}</b></td><td class="r">${f1(c.dias / 30.4)}</td></tr>`).join('')}</tbody></table>${acaba.length > 6 ? `<p class="rp-note">Mais ${acaba.length - 6} contrato(s) na tela Alertas.</p>` : ''}` : '<p class="rp-empty">Nenhum contrato com verba acabando antes do prazo.</p>'}</div>`);
+  const POR = 22;
+  for (let i = 0; i < Math.max(1, Math.ceil(prazo.length / POR)); i++) {
+    const parte = prazo.slice(i * POR, i * POR + POR);
+    folha(`<div><div class="rp-h"><h2>Contratos vencidos ou vencendo em até ${P.vermelho} dias${i ? ' (continuação)' : ''}</h2><p>${prazo.length} contrato(s) · do mais urgente ao menos</p></div>
+    ${parte.length ? `<table><thead><tr><th>Contrato</th><th>Fornecedor · serviço</th><th>Fim</th><th>Prazo</th><th>Verba usada</th><th class="r">Saldo</th></tr></thead><tbody>${parte.map((c) => ctRow(c, (c) => `<td>${prazoTxt(c)}</td><td class="nw">${vbar(c.pct)}</td>`)).join('')}</tbody></table>` : '<p class="rp-empty">Nenhum contrato vencido ou vencendo em até ' + P.vermelho + ' dias.</p>'}</div>`);
+  }
+  for (let i = 0; i < Math.max(1, Math.ceil(verba90.length / POR)); i++) {
+    const parte = verba90.slice(i * POR, i * POR + POR);
+    folha(`<div><div class="rp-h"><h2>Verba: contratos acima de ${P.verba2}%${i ? ' (continuação)' : ''}</h2><p>${verba90.length} contrato(s) · ${k.estouradas} já estourado(s)</p></div>
+    ${parte.length ? `<table><thead><tr><th>Contrato</th><th>Fornecedor · serviço</th><th>Fim</th><th>Verba usada</th><th class="r">Saldo</th></tr></thead><tbody>${parte.map((c) => ctRow(c, (c) => `<td class="nw">${vbar(c.pct)}</td>`)).join('')}</tbody></table>` : '<p class="rp-empty">Nenhum contrato acima de ' + P.verba2 + '% da verba.</p>'}</div>`);
+  }
+  const fx = R.aging.map((a) => a.faixa), fc = ['#84BD00', '#D99A2B', '#C0392B', '#C0392B', '#7A1E14'], amx = Math.max(1, ...R.aging.map((a) => a.valor));
+  const prior = acaba.slice(0, 3).map((c) => esc(cap(c.fornecedor))).join(', ');
+  folha(`<div class="rp-two">
+    <div><div class="rp-h"><h2>Pendências por idade</h2><p>${f0(k.pend_qtd)} linhas</p></div>
+      <div class="rp-aging">${R.aging.map((a, i) => `<div><span>${fx[i]}</span><s><i style="width:${a.valor / amx * 100}%;background:${fc[i]}"></i></s><b>${brlK(a.valor)}</b></div>`).join('')}</div>
+      <p class="rp-note">Total ${brl(k.pend_valor)}. Travado por falta de verba (contrato em aditamento ou sem contrato): <b>${brl(k.travado)}</b>.</p></div>
+    <div><div class="rp-h"><h2>Maiores pendências por fornecedor</h2></div>
+      ${R.forn.length ? `<table><tbody>${R.forn.map((f) => `<tr><td>${esc(cap(f.nome))}<span class="s">${f.linhas} linhas</span></td><td class="r"><b>${brlK(f.valor)}</b></td></tr>`).join('')}</tbody></table>` : '<p class="rp-empty">Sem pendências.</p>'}</div></div>
+  <div><div class="rp-h"><h2>Decisões solicitadas ao Diretor</h2><p>em ordem de urgência</p></div>
+    <div class="rp-dec">
+      <div class="rp-dc" style="--c:#C0392B"><div><small>1 · Prazo</small><h3>${cnt.v} contrato(s) vencido(s) e ${cnt.r} vencendo em até ${P.vermelho} dias</h3><p>Definir, contrato a contrato, entre encerrar no SAP ou formalizar aditivo de prazo. Os vencidos seguem recebendo medição sem cobertura contratual.</p></div><div class="rp-opt"><span>Aprovar aditivos propostos</span><span>Encerrar e recontratar</span><span>Ajustar caso a caso</span></div></div>
+      <div class="rp-dc" style="--c:#D99A2B"><div><small>2 · Verba</small><h3>${k.estouradas} contrato(s) estourado(s) e ${acaba.length} com verba que acaba antes do prazo</h3><p>Aprovar aditivos de valor${prior ? ', prioritariamente ' + prior + ',' : ''} ou reduzir o escopo medido.</p></div><div class="rp-opt"><span>Aprovar aditivos de valor</span><span>Reduzir escopo</span><span>Reavaliar no próximo mês</span></div></div>
+      <div class="rp-dc" style="--c:#2F6F8A"><div><small>3 · Processo</small><h3>${brlK(p3)} em medições paradas há 3 meses ou mais</h3><p>${f0(p3q)} linhas aguardando BM, FR ou NF. Validar cobrança formal aos fornecedores e gestores responsáveis, com prazo para regularização.</p></div><div class="rp-opt"><span>Cobrar com prazo</span><span>Escalar aos gestores</span><span>Ajustar caso a caso</span></div></div>
+    </div></div>
+  <p class="rp-note">Fonte: banco do sistema (Supabase), dados carregados em ${DB.carregado_em ? DB.carregado_em.toLocaleString('pt-BR') : emit}. Histórico importado da planilha até 19/11/2026. Prazos contados em ${emit}. Parâmetros de alerta: amarelo ${P.amarelo} dias, vermelho ${P.vermelho} dias, verba ${P.verba1}% e ${P.verba2}%.</p>
+  <div class="rp-obs"><h2>Observações do Diretor</h2><i></i><i></i><i></i></div>
+  <div class="rp-sign"><div><b>${esc(PERFIL.nome || PERFIL.email)}</b>Elaborado por · Suprimentos<br>Data: ${emit}</div><div><b>&nbsp;</b>Aprovado por · Diretor<br>Data: ____/____/______</div></div>`);
+  const tot = paginas.length;
+  $('#rel-sheets').innerHTML = paginas.map((c, i) => `<section class="rp-page">${draft}${c}<div class="rp-foot"><span>Medições e Contratos · Relatório executivo · ${mesNome}/${ano}</span><span>Emitido em ${emit} · página ${i + 1} de ${tot}</span></div></section>`).join('');
+  $('#rel-sub').textContent = mesNome + '/' + ano + ' · ' + tot + ' páginas A4';
+  relZoom(); relSituacao(REL.final);
+}
+function relZoom() { const z = innerWidth <= 860 ? ((innerWidth - 16) / (210 * 96 / 25.4)).toFixed(3) : 1; $$('#rel-sheets .rp-page').forEach((p) => p.style.setProperty('--z', z)); }
+function relSituacao(final) {
+  REL.final = final; $('#v-rel').classList.toggle('final', final);
+  $('#rel-rasc').setAttribute('aria-pressed', String(!final)); $('#rel-final').setAttribute('aria-pressed', String(final));
+  if (!$('#v-rel').hidden) document.title = 'Relatorio_Medicoes_' + MES[+D.k.mm - 1] + '-' + D.k.ano + (final ? '' : '_RASCUNHO');
+}
+const TITULO_APP = document.title;
+function abrirRelatorio() {
+  if (!D || !pode('relatorios')) return;
+  relMontar(); $('#v-rel').hidden = false; document.body.classList.add('rel-on'); document.body.style.overflow = 'hidden';
+  relSituacao(REL.final); $('#v-rel').scrollTop = 0; $('#rel-pdf').focus();
+}
+function fecharRelatorio() { $('#v-rel').hidden = true; document.body.classList.remove('rel-on'); document.body.style.overflow = ''; document.title = TITULO_APP; }
+$('#rel-voltar').addEventListener('click', fecharRelatorio);
+$('#rel-rasc').addEventListener('click', () => relSituacao(false));
+$('#rel-final').addEventListener('click', () => relSituacao(true));
+$('#rel-pdf').addEventListener('click', () => window.print());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#v-rel').hidden) fecharRelatorio(); });
+addEventListener('resize', () => { if (!$('#v-rel').hidden) relZoom(); });
+function cartaoRelatorio() {
+  return h('div', { class: 'rel-cta' },
+    h('i', null, (() => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.innerHTML = '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'; return s; })()),
+    h('div', null, h('b', null, 'Relatório do Diretor · ' + D.k.mes_ref), h('span', null, 'Sumário, farol, verba, pendências e decisões em A4, pronto para baixar em PDF.')),
+    h('button', { class: 'btn pri', type: 'button', onclick: abrirRelatorio }, 'Abrir relatório'));
+}
+async function sair() { fecharRelatorio(); await cancelarAoVivo(); try { await SB.auth.signOut(); } catch (e) {} PERFIL = null; DB = { params: { ...PARAMS_PADRAO }, contratos: [], medicoes: [], historico: [], perfis: [], log: [], carregado_em: null }; ESTADO = 'login'; render(); }
 $('#b-sair').addEventListener('click', () => { fecharLancador(); sair(); });
 $('#b-sair-topo').addEventListener('click', () => { fecharLancador(); sair(); });
 $('#b-pd-sair').addEventListener('click', sair);
