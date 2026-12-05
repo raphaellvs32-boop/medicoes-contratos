@@ -634,6 +634,7 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
 /* ================= Busca de contrato (substitui a lista do navegador) ================= */
 .cbx { position: relative; min-width: 0; }
 .cbx > input { width: 100%; padding-right: 36px; }
+.cbx-in { position: relative; }
 .cbx .lupa { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--faint); pointer-events: none; }
 .cbx-pn { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 70; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 48px -20px rgba(28,38,48,.35), 0 2px 6px rgba(28,38,48,.06); padding: 6px; max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; }
 .cbx-pn[hidden] { display: none; }
@@ -656,6 +657,11 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
 .cbx-op .tp { font-family: var(--font); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px; background: var(--sunken); color: var(--muted); white-space: nowrap; }
 .cbx-op .tp.Opex { background: var(--tint); color: var(--deep); } .cbx-op .tp.Capex { background: #E3EEF3; color: #1F4E62; } .cbx-op .tp.Spot { background: #FBF1DF; color: #8A5B0F; }
 .cbx-op.novo .n { font-family: var(--font); font-weight: 500; color: var(--brand-ink); }
+
+.cbx-info { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.cbx-info b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cbx-info.ok { color: var(--brand-ink); } .cbx-info.ok b { color: var(--deep); }
+.cbx-op .kd { font-family: var(--font); font-size: 11px; color: var(--faint); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -1237,7 +1243,7 @@ function lancNovo(body) {
     mes: I('month', mesPadrao), pedido: I('text', '', { inputmode: 'numeric', maxlength: '10', placeholder: '4500…' }), item: I('text', '10', { inputmode: 'numeric', maxlength: '5' }),
     fr: I('text', '', { inputmode: 'numeric', placeholder: '1000…' }), status_fr: sel(['Pendente', 'Aprovada', 'Cancelada'], 'Pendente'),
     valor: I('number', '', { step: '0.01', min: '0', placeholder: '0,00' }), nf: I('text', ''), status_processo: sel(['Pendente', 'Concluído'], 'Pendente'),
-    projeto: I('text', LC.fixo.projeto, { list: 'dl-proj-dw', placeholder: 'código do projeto' }), cc: I('text', LC.fixo.cc, { inputmode: 'numeric', placeholder: 'só números' }),
+    cc: I('text', centroInicial(LC.fixo.projeto, LC.fixo.cc)),
     tipo_projeto: sel(TIPOS_PROJ, LC.fixo.tipo_projeto || 'Opex'), ini: I('date', ''), fim: I('date', ''), obs: I('text', '')
   };
   const info = h('div', { class: 'fmsg' }), msg = h('div', { class: 'fmsg', role: 'status' });
@@ -1255,8 +1261,8 @@ function lancNovo(body) {
       campo('dw-ped', 'Nº do pedido', f.pedido, '', true), campo('dw-item', 'Item', f.item, '', true),
       campo('dw-fr', 'Nº da FR', f.fr), campo('dw-sfr', 'Status da FR', f.status_fr),
       campo('dw-nf', 'NF', f.nf), campo('dw-sp', 'Status do processo', f.status_processo)),
-    h('details', null, h('summary', null, 'Mais campos: projeto, centro de custo, período'),
-      h('div', { class: 'form', style: 'margin-top:10px' }, campo('dw-tp', 'Tipo de projeto', f.tipo_projeto), campo('dw-proj', 'Projeto / elemento', comboProjeto(f.projeto, { tipo: f.tipo_projeto, par: f.cc, depois: () => f.cc.focus() })), campo('dw-cc', 'Centro de custo', comboProjeto(f.cc, { campo: 'cc', tipo: f.tipo_projeto, par: f.projeto, depois: () => f.ini.focus() })),
+    h('details', null, h('summary', null, 'Mais campos: tipo, centro de custo, período'),
+      h('div', { class: 'form', style: 'margin-top:10px' }, campo('dw-tp', 'Tipo de projeto', f.tipo_projeto), campo('dw-cc', 'Centro de custo', comboCentro(f.cc, { tipo: f.tipo_projeto, depois: () => f.ini.focus() })),
         campo('dw-ini', 'Início da medição', f.ini), campo('dw-fim', 'Fim da medição', f.fim), campo('dw-obs', 'Observação', f.obs, 'full'),
         h('p', { class: 'cap muted f full' }, 'Sem período informado, o sistema usa o mês de referência inteiro.'))),
     msg,
@@ -1267,6 +1273,7 @@ function lancNovo(body) {
     const modo = (ev.submitter && ev.submitter.dataset.modo) || 'outro';
     $$('.i', form).forEach((e) => e.removeAttribute('aria-invalid'));
     const v = {}; for (const [k, e] of Object.entries(f)) v[k] = e.value.trim();
+    Object.assign(v, f.cc.resolver());
     const erros = [], bad = (k, m) => { f[k].setAttribute('aria-invalid', 'true'); erros.push(m); };
     const c = cts.find((x) => x.contrato === v.contrato);
     if (!c) bad('contrato', 'Escolha um contrato do cadastro.');
@@ -1578,42 +1585,54 @@ function comboContrato(inp, cts, opt) {
   return wrap;
 }
 
-/* ===================== Busca de projeto / elemento ===================== */
-function comboProjeto(inp, opt) {
+/* ===================== Centro de custo: busca CC (números) e projetos/PEP (MOMES/142…) no mesmo campo ===================== */
+const PROJ_GENERICO = new Set(['', 'Centro de custo', 'Não informado']);
+function comboCentro(inp, opt) {
   opt = opt || {};
-  const campo = opt.campo || 'projeto', outro = campo === 'cc' ? 'projeto' : 'cc', ehCC = campo === 'cc';
-  const NOME = ehCC ? 'centro de custo' : 'projeto', NOMES = ehCC ? 'centros de custo' : 'projetos';
   const id = 'cbx' + (++CBX_SEQ);
-  inp.removeAttribute('list'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('spellcheck', 'false');
-  inp.placeholder = ehCC ? 'Código do centro de custo' : 'Código ou nome do projeto';
+  inp.removeAttribute('list'); inp.removeAttribute('maxlength'); inp.setAttribute('inputmode', 'text'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('spellcheck', 'false');
+  inp.placeholder = 'CC ou projeto (ex.: MOMES/142)';
   inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', id);
   const pn = h('div', { class: 'cbx-pn', id, role: 'listbox', hidden: true });
+  const info = h('div', { class: 'cbx-info', 'aria-live': 'polite' });
   const lupa = ico('busca'); lupa.classList.add('lupa');
-  const wrap = h('div', { class: 'cbx' }, inp, lupa, pn);
-  // resumo por projeto: medido em 12 meses, último mês, tipo mais comum, quantas vezes foi usado
+  const wrap = h('div', { class: 'cbx' }, h('div', { class: 'cbx-in' }, inp, lupa), pn, info);
   const ref = D.k.ano + '-' + D.k.mm + '-01', d12 = new Date(ref + 'T00:00:00Z'); d12.setUTCMonth(d12.getUTCMonth() - 11);
   const ini12 = d12.toISOString().slice(0, 10), ini6 = new Date(Date.now() - 183 * 864e5).toISOString().slice(0, 10);
   const mp = new Map();
-  for (const r of D.med) {
-    const chave = r[campo]; if (!chave) continue;
-    const o = mp.get(chave) || { p: chave, v12: 0, ult: '', tipos: new Map(), rels: new Map(), uso: 0 };
-    if (r[outro]) o.rels.set(r[outro], (o.rels.get(r[outro]) || 0) + 1);
+  const soma = (tipo, cod, r, rel) => {
+    const chave = tipo + '|' + cod;
+    const o = mp.get(chave) || { p: cod, tipoCod: tipo, v12: 0, ult: '', tipos: new Map(), rels: new Map(), uso: 0 };
     if (r.mes >= ini12 && r.mes <= ref) o.v12 += r.valor;
     if (r.mes > o.ult) o.ult = r.mes;
     if (r.mes >= ini6) o.uso++;
     if (r.tipo_projeto) o.tipos.set(r.tipo_projeto, (o.tipos.get(r.tipo_projeto) || 0) + 1);
-    mp.set(r.projeto, o);
+    if (rel) o.rels.set(rel, (o.rels.get(rel) || 0) + 1);
+    mp.set(chave, o);
+  };
+  for (const r of D.med) {
+    if (r.cc) soma('cc', r.cc, r, r.projeto);
+    else if (!PROJ_GENERICO.has(r.projeto)) soma('proj', r.projeto, r, '');
   }
-  const topo = (m) => [...m.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+  const topo = (m) => [...m.entries()].sort((x, y) => y[1] - x[1])[0]?.[0] || '';
   const idx = [...mp.values()].map((o) => ({ ...o, tipo: topo(o.tipos), rel: topo(o.rels), k: semAcento(o.p) }));
+  const achar = (cod) => { const q = semAcento(cod.trim()); return q ? idx.find((o) => o.k === q) : null; };
   let itens = [], ativo = -1;
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const marca = (txt, q) => { const n = semAcento(txt), p = q ? n.indexOf(q) : -1; if (p < 0) return esc(txt); return esc(txt.slice(0, p)) + '<mark>' + esc(txt.slice(p, p + q.length)) + '</mark>' + esc(txt.slice(p + q.length)); };
+  const rotulo = (o) => o.tipoCod === 'cc' ? 'Centro de custo' : 'Projeto';
+  function mostrarInfo(final) {
+    const cod = inp.value.trim(), o = achar(cod);
+    if (!cod || (!o && !final)) { info.className = 'cbx-info'; info.textContent = ''; return; }
+    if (!o) { info.className = 'cbx-info'; info.textContent = 'Código novo: ainda não há medições com ele.'; return; }
+    info.className = 'cbx-info ok'; info.title = rotulo(o) + ' ' + o.p;
+    info.replaceChildren('Medido em 12 meses: ', h('b', null, o.v12 ? brl(o.v12) : 'R$ 0,00'), o.ult ? ' · última em ' + mesLbl(o.ult) : '');
+  }
   function op(o, i, q) {
     const el = h('div', { class: 'cbx-op' + (o.novo ? ' novo' : ''), role: 'option', id: id + '-' + i, 'aria-selected': 'false' });
-    if (o.novo) el.innerHTML = `<span class="n">Usar “${esc(o.p)}” como novo ${NOME}</span><span class="d">Ainda não há medições com este código</span><span class="s"></span>`;
-    else el.innerHTML = `<span class="n"><span>${ehCC ? 'CC ' : ''}${marca(o.p, q)}</span>${o.tipo ? `<span class="tp ${esc(o.tipo)}">${esc(o.tipo)}</span>` : ''}</span><span class="d">${o.rel ? (ehCC ? 'Projeto ' : 'CC ') + '<b>' + esc(o.rel) + '</b> · ' : ''}${o.ult ? 'última medição em ' + esc(mesLbl(o.ult)) : 'sem medição recente'}</span>` +
-      `<span class="s"><b>${o.v12 ? esc(brlK(o.v12)) : '—'}</b>12 meses</span>`;
+    if (o.novo) el.innerHTML = `<span class="n">Usar “${esc(o.p)}” como código novo</span><span class="d">Ainda não há medições com este código</span><span class="s"></span>`;
+    else el.innerHTML = `<span class="n"><span>${marca(o.p, q)}</span>${o.tipo ? `<span class="tp ${esc(o.tipo)}">${esc(o.tipo)}</span>` : ''}<span class="kd">${rotulo(o)}</span></span><span class="d">${o.ult ? 'Última medição em ' + esc(mesLbl(o.ult)) : 'Sem medição recente'}</span>` +
+      `<span class="s"><b>${o.v12 ? esc(brlK(o.v12)) : 'R$ 0'}</b>12 meses</span>`;
     el.addEventListener('pointerdown', (e) => { e.preventDefault(); escolher(o); });
     el.addEventListener('pointermove', () => mover(i, false));
     return el;
@@ -1622,18 +1641,18 @@ function comboProjeto(inp, opt) {
     const bruto = inp.value.trim(), q = semAcento(bruto);
     let titulo, total;
     if (!q) {
-      itens = idx.filter((o) => o.uso).sort((a, b) => b.uso - a.uso).slice(0, 6);
-      if (!itens.length) itens = idx.slice().sort((a, b) => b.v12 - a.v12).slice(0, 6);
+      itens = idx.filter((o) => o.uso).sort((x, y) => y.uso - x.uso).slice(0, 6);
+      if (!itens.length) itens = idx.slice().sort((x, y) => y.v12 - x.v12).slice(0, 6);
       titulo = 'Mais usados'; total = itens.length;
     } else {
-      const ach = idx.filter((o) => o.k.includes(q)).sort((a, b) => (a.k.startsWith(q) ? 0 : 1) - (b.k.startsWith(q) ? 0 : 1) || b.uso - a.uso || b.v12 - a.v12 || a.p.localeCompare(b.p));
-      total = ach.length; itens = ach.slice(0, 8); titulo = total ? (total === 1 ? '1 ' + NOME : total + ' ' + NOMES) : '';
+      const ach = idx.filter((o) => o.k.includes(q)).sort((x, y) => (x.k.startsWith(q) ? 0 : 1) - (y.k.startsWith(q) ? 0 : 1) || y.uso - x.uso || y.v12 - x.v12 || x.p.localeCompare(y.p));
+      total = ach.length; itens = ach.slice(0, 8); titulo = total ? (total === 1 ? '1 resultado' : total + ' resultados') : '';
       if (!ach.length) itens.push({ p: bruto, novo: true });
     }
     const kids = [];
     if (titulo) kids.push(h('div', { class: 'cbx-gr' }, titulo));
     itens.forEach((o, i) => kids.push(op(o, i, q)));
-    if (!itens.length) kids.push(h('div', { class: 'cbx-vz' }, ehCC ? 'Digite o número do centro de custo.' : 'Digite o código do projeto, por exemplo MOMES/142.'));
+    if (!itens.length) kids.push(h('div', { class: 'cbx-vz' }, 'Digite o centro de custo ou o projeto, por exemplo MOMES/142.'));
     if (total > 8) kids.push(h('div', { class: 'cbx-rod' }, 'Mostrando 8 de ' + total + '. Digite mais para refinar.'));
     pn.replaceChildren(...kids);
     ativo = -1; if (itens.length && q) mover(0, false);
@@ -1650,20 +1669,28 @@ function comboProjeto(inp, opt) {
   function escolher(o) {
     inp.value = o.p; fechar();
     if (!o.novo && o.tipo && opt.tipo && [...opt.tipo.options].some((x) => x.value === o.tipo)) opt.tipo.value = o.tipo;
-    if (!o.novo && o.rel && opt.par && !opt.par.value.trim()) opt.par.value = o.rel;
-    inp.dispatchEvent(new Event('change', { bubbles: true })); if (opt.depois) opt.depois();
+    mostrarInfo(true); inp.dispatchEvent(new Event('change', { bubbles: true })); if (opt.depois) opt.depois();
   }
+  /* o que gravar: número = centro de custo; código com letras (MOMES/142) = projeto/PEP */
+  inp.resolver = () => {
+    const cod = inp.value.trim(); if (!cod) return { projeto: null, cc: null };
+    const o = achar(cod);
+    if (o) return o.tipoCod === 'cc' ? { cc: o.p, projeto: o.rel || null } : { projeto: o.p, cc: null };
+    return /^\d+$/.test(cod) ? { cc: cod, projeto: null } : { projeto: cod.toUpperCase(), cc: null };
+  };
   inp.addEventListener('click', () => { if (pn.hidden) abrir(); });
-  inp.addEventListener('input', (e) => { if (e.isTrusted) { if (pn.hidden) abrir(); else desenhar(); } });
+  inp.addEventListener('input', (e) => { mostrarInfo(); if (e.isTrusted) { if (pn.hidden) abrir(); else desenhar(); } });
   inp.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (pn.hidden) abrir(); mover(ativo + 1, true); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); mover(ativo - 1, true); }
     else if (e.key === 'Enter' && !pn.hidden && ativo >= 0 && itens[ativo]) { e.preventDefault(); escolher(itens[ativo]); }
     else if (e.key === 'Escape' && !pn.hidden) { e.stopPropagation(); fechar(); }
   });
-  inp.addEventListener('blur', () => setTimeout(fechar, 120));
+  inp.addEventListener('blur', () => setTimeout(() => { fechar(); mostrarInfo(true); }, 120));
+  mostrarInfo(true);
   return wrap;
 }
+const centroInicial = (projeto, cc) => cc || (PROJ_GENERICO.has(projeto || '') ? '' : projeto || '');
 function formMedicao(ed) {
   const v = ed || { mes: '', ini: '', fim: '', item: '10', status_fr: 'Pendente', status_processo: 'Pendente', tipo_projeto: 'Opex', incidencia: 'Recorrente' };
   const cts = D.todos;
@@ -1671,7 +1698,7 @@ function formMedicao(ed) {
   const f = {
     contrato: I('text', v.contrato, { list: 'dl-ct', inputmode: 'numeric', placeholder: '46000…', autocomplete: 'off' }), fornecedor: I('text', v.fornecedor, { readonly: true }), localidade: I('text', v.localidade, { readonly: true }),
     mes: I('month', v.mes ? v.mes.slice(0, 7) : ''), ini: I('date', v.ini), fim: I('date', v.fim),
-    tipo_projeto: sel(TIPOS_PROJ, v.tipo_projeto), projeto: I('text', v.projeto, { list: 'dl-proj', placeholder: 'código do projeto' }), cc: I('text', v.cc, { inputmode: 'numeric', maxlength: '10', placeholder: 'só números' }), incidencia: sel(['Recorrente', 'Demanda', 'Não recorrente'], v.incidencia),
+    tipo_projeto: sel(TIPOS_PROJ, v.tipo_projeto), cc: I('text', centroInicial(v.projeto, v.cc)), incidencia: sel(['Recorrente', 'Demanda', 'Não recorrente'], v.incidencia),
     pedido: I('text', v.pedido, { inputmode: 'numeric', maxlength: '10', placeholder: '4500…' }), item: I('text', v.item, { inputmode: 'numeric', maxlength: '5' }),
     fr: I('text', v.fr, { inputmode: 'numeric', maxlength: '10', placeholder: '1000…' }), status_fr: sel(['Pendente', 'Aprovada', 'Cancelada'], v.status_fr),
     valor: I('number', v.valor, { step: '0.01', min: '0', placeholder: '0,00' }), nf: I('text', v.nf), status_processo: sel(['Pendente', 'Concluído'], v.status_processo),
@@ -1692,6 +1719,7 @@ function formMedicao(ed) {
     ev.preventDefault();
     $$('.i', form).forEach((e) => e.removeAttribute('aria-invalid'));
     const val = {}; for (const [k, e] of Object.entries(f)) val[k] = e.value.trim();
+    Object.assign(val, f.cc.resolver());
     const erros = [];
     const bad = (k, m) => { f[k].setAttribute('aria-invalid', 'true'); erros.push(m); };
     const c = cts.find((x) => x.contrato === val.contrato);
@@ -1706,7 +1734,6 @@ function formMedicao(ed) {
     if (!val.fim) bad('fim', 'Informe o fim da medição.');
     if (val.ini && val.fim && val.fim < val.ini) bad('fim', 'Fim da medição antes do início.');
     const valor = Number(val.valor); if (!(valor > 0)) bad('valor', 'Informe um valor maior que zero.');
-    if (val.cc && !/^\d{4,10}$/.test(val.cc)) bad('cc', 'Centro de custo deve ter só números.');
     if (erros.length) { msg.className = 'fmsg e'; msg.textContent = erros.join(' '); return; }
     const avisos = [];
     if (c && val.fim > c.fim) avisos.push('Medição termina depois do fim do contrato (' + dataBR(c.fim) + ').');
@@ -1732,7 +1759,7 @@ function formMedicao(ed) {
       campo('m-ct', 'Contrato', comboContrato(f.contrato, cts, { ativos: !ed, depois: () => f.ini.focus() }), '', true), campo('m-forn', 'Fornecedor', f.fornecedor, 'w2'), campo('m-loc', 'Localidade', f.localidade),
       h('div', { class: 'f full' }, info),
       campo('m-ini', 'Início da medição', f.ini, '', true), campo('m-fim', 'Fim da medição', f.fim, '', true), campo('m-mes', 'Mês de referência', f.mes, '', true), campo('m-inc', 'Incidência', f.incidencia),
-      campo('m-tp', 'Tipo de projeto', f.tipo_projeto), campo('m-proj', 'Projeto / elemento', comboProjeto(f.projeto, { tipo: f.tipo_projeto, par: f.cc, depois: () => f.cc.focus() })), campo('m-cc', 'Centro de custo', comboProjeto(f.cc, { campo: 'cc', tipo: f.tipo_projeto, par: f.projeto, depois: () => f.pedido.focus() })), campo('m-ped', 'Nº do pedido', f.pedido, '', true), campo('m-item', 'Item', f.item, '', true),
+      campo('m-tp', 'Tipo de projeto', f.tipo_projeto), campo('m-cc', 'Centro de custo', comboCentro(f.cc, { tipo: f.tipo_projeto, depois: () => f.pedido.focus() }), 'w2'), campo('m-ped', 'Nº do pedido', f.pedido, '', true), campo('m-item', 'Item', f.item, '', true),
       campo('m-fr', 'Nº da FR', f.fr), campo('m-sfr', 'Status da FR', f.status_fr), campo('m-val', 'Valor medido (R$)', f.valor, '', true), campo('m-nf', 'NF', f.nf),
       campo('m-sp', 'Status do processo', f.status_processo), campo('m-serv', 'Descrição do serviço', f.servico, 'w2'), campo('m-obs', 'Observação', f.obs, 'full')),
     msg,
