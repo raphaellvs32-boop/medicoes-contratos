@@ -635,7 +635,7 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
 .cbx { position: relative; min-width: 0; }
 .cbx > input { width: 100%; padding-right: 36px; }
 .cbx .lupa { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--faint); pointer-events: none; }
-.cbx-pn { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 70; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 48px -20px rgba(28,38,48,.35), 0 2px 6px rgba(28,38,48,.06); padding: 6px; max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; min-width: min(460px, 86vw); }
+.cbx-pn { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 70; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 48px -20px rgba(28,38,48,.35), 0 2px 6px rgba(28,38,48,.06); padding: 6px; max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; }
 .cbx-pn[hidden] { display: none; }
 .cbx-gr { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding: 8px 10px 4px; }
 .cbx-op { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 10px; border-radius: 12px; cursor: pointer; align-items: center; }
@@ -648,10 +648,14 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
 .cbx-op .s { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cbx-op .s b { display: block; font-size: 13px; color: var(--fg); font-weight: 600; }
 .cbx-op .s.neg b { color: var(--bad); }
-.cbx-op mark { background: #E6F2C6; color: inherit; border-radius: 3px; padding: 0 1px; }
+.cbx-op mark { background: #E6F2C6; color: inherit; border-radius: 3px; }
 .cbx-rod { font-size: 12px; color: var(--muted); padding: 8px 10px 4px; border-top: 1px solid var(--line-2); margin-top: 4px; }
 .cbx-vz { font-size: 13px; color: var(--muted); padding: 14px 10px; }
-@media (max-width: 900px) { .cbx-pn { min-width: 0; max-height: 52vh; } .cbx-op .s { font-size: 11.5px; } }
+@media (max-width: 900px) { .cbx-pn { max-height: 52vh; } .cbx-op .s { font-size: 11.5px; } }
+
+.cbx-op .tp { font-family: var(--font); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px; background: var(--sunken); color: var(--muted); white-space: nowrap; }
+.cbx-op .tp.Opex { background: var(--tint); color: var(--deep); } .cbx-op .tp.Capex { background: #E3EEF3; color: #1F4E62; } .cbx-op .tp.Spot { background: #FBF1DF; color: #8A5B0F; }
+.cbx-op.novo .n { font-family: var(--font); font-weight: 500; color: var(--brand-ink); }
 </style>
 </head>
 <body>
@@ -1245,7 +1249,6 @@ function lancNovo(body) {
   f.contrato.addEventListener('input', preencher); f.contrato.addEventListener('change', preencher); preencher();
   f.fr.addEventListener('change', () => { if (f.fr.value.trim() && f.status_fr.value === 'Pendente') f.status_fr.value = 'Aprovada'; });
   const form = h('form', { novalidate: true },
-    h('datalist', { id: 'dl-proj-dw' }, [...new Set(D.med.map((r) => r.projeto))].sort().map((x) => h('option', { value: x }))),
     h('div', { class: 'form' },
       campo('dw-ct', 'Contrato', comboContrato(f.contrato, cts, { ativos: true, depois: () => f.valor.focus() }), 'full', true), h('div', { class: 'f full' }, info),
       campo('dw-mes', 'Mês de referência', f.mes, '', true), campo('dw-val', 'Valor medido (R$)', f.valor, '', true),
@@ -1253,7 +1256,7 @@ function lancNovo(body) {
       campo('dw-fr', 'Nº da FR', f.fr), campo('dw-sfr', 'Status da FR', f.status_fr),
       campo('dw-nf', 'NF', f.nf), campo('dw-sp', 'Status do processo', f.status_processo)),
     h('details', null, h('summary', null, 'Mais campos: projeto, centro de custo, período'),
-      h('div', { class: 'form', style: 'margin-top:10px' }, campo('dw-tp', 'Tipo de projeto', f.tipo_projeto), campo('dw-proj', 'Projeto / elemento', f.projeto), campo('dw-cc', 'Centro de custo', f.cc),
+      h('div', { class: 'form', style: 'margin-top:10px' }, campo('dw-tp', 'Tipo de projeto', f.tipo_projeto), campo('dw-proj', 'Projeto / elemento', comboProjeto(f.projeto, { tipo: f.tipo_projeto, depois: () => f.cc.focus() })), campo('dw-cc', 'Centro de custo', f.cc),
         campo('dw-ini', 'Início da medição', f.ini), campo('dw-fim', 'Fim da medição', f.fim), campo('dw-obs', 'Observação', f.obs, 'full'),
         h('p', { class: 'cap muted f full' }, 'Sem período informado, o sistema usa o mês de referência inteiro.'))),
     msg,
@@ -1493,6 +1496,15 @@ function sel(opts, val) { const s = h('select', { class: 'i' }, opts.map((o) => 
 /* ===================== Busca de contrato: digita número, fornecedor ou serviço ===================== */
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 let CBX_SEQ = 0;
+/* a lista fica sempre dentro da área visível (tela ou gaveta), com largura confortável */
+function posCbx(wrap, pn) {
+  const r = wrap.getBoundingClientRect(), caixa = wrap.closest('.drawer-panel'), b = caixa ? caixa.getBoundingClientRect() : { left: 0, right: document.documentElement.clientWidth };
+  const m = 12, disp = b.right - b.left - 2 * m, w = Math.min(Math.max(r.width, 380), 480, disp);
+  let left = 0;
+  if (r.left + w > b.right - m) left = b.right - m - w - r.left;
+  if (r.left + left < b.left + m) left = b.left + m - r.left;
+  pn.style.width = w + 'px'; pn.style.left = left + 'px'; pn.style.right = 'auto';
+}
 function comboContrato(inp, cts, opt) {
   opt = opt || {};
   const id = 'cbx' + (++CBX_SEQ);
@@ -1550,10 +1562,9 @@ function comboContrato(inp, cts, opt) {
     inp.setAttribute('aria-activedescendant', els[ativo].id);
     if (rolar) els[ativo].scrollIntoView({ block: 'nearest' });
   }
-  function abrir() { desenhar(); pn.hidden = false; inp.setAttribute('aria-expanded', 'true'); }
+  function abrir() { desenhar(); pn.hidden = false; posCbx(wrap, pn); inp.setAttribute('aria-expanded', 'true'); }
   function fechar() { pn.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); }
   function escolher(o) { inp.value = o.c.contrato; fechar(); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); if (opt.depois) opt.depois(); }
-  inp.addEventListener('focus', abrir);
   inp.addEventListener('click', () => { if (pn.hidden) abrir(); });
   inp.addEventListener('input', (e) => { if (e.isTrusted) { if (pn.hidden) abrir(); else desenhar(); } });
   inp.addEventListener('keydown', (e) => {
@@ -1566,10 +1577,91 @@ function comboContrato(inp, cts, opt) {
   inp.addEventListener('blur', () => setTimeout(fechar, 120));
   return wrap;
 }
+
+/* ===================== Busca de projeto / elemento ===================== */
+function comboProjeto(inp, opt) {
+  opt = opt || {};
+  const id = 'cbx' + (++CBX_SEQ);
+  inp.removeAttribute('list'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('spellcheck', 'false');
+  inp.placeholder = 'Código ou nome do projeto';
+  inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', id);
+  const pn = h('div', { class: 'cbx-pn', id, role: 'listbox', hidden: true });
+  const lupa = ico('busca'); lupa.classList.add('lupa');
+  const wrap = h('div', { class: 'cbx' }, inp, lupa, pn);
+  // resumo por projeto: medido em 12 meses, último mês, tipo mais comum, quantas vezes foi usado
+  const ref = D.k.ano + '-' + D.k.mm + '-01', d12 = new Date(ref + 'T00:00:00Z'); d12.setUTCMonth(d12.getUTCMonth() - 11);
+  const ini12 = d12.toISOString().slice(0, 10), ini6 = new Date(Date.now() - 183 * 864e5).toISOString().slice(0, 10);
+  const mp = new Map();
+  for (const r of D.med) {
+    if (!r.projeto) continue;
+    const o = mp.get(r.projeto) || { p: r.projeto, v12: 0, ult: '', tipos: new Map(), uso: 0 };
+    if (r.mes >= ini12 && r.mes <= ref) o.v12 += r.valor;
+    if (r.mes > o.ult) o.ult = r.mes;
+    if (r.mes >= ini6) o.uso++;
+    if (r.tipo_projeto) o.tipos.set(r.tipo_projeto, (o.tipos.get(r.tipo_projeto) || 0) + 1);
+    mp.set(r.projeto, o);
+  }
+  const idx = [...mp.values()].map((o) => ({ ...o, tipo: [...o.tipos.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '', k: semAcento(o.p) }));
+  let itens = [], ativo = -1;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const marca = (txt, q) => { const n = semAcento(txt), p = q ? n.indexOf(q) : -1; if (p < 0) return esc(txt); return esc(txt.slice(0, p)) + '<mark>' + esc(txt.slice(p, p + q.length)) + '</mark>' + esc(txt.slice(p + q.length)); };
+  function op(o, i, q) {
+    const el = h('div', { class: 'cbx-op' + (o.novo ? ' novo' : ''), role: 'option', id: id + '-' + i, 'aria-selected': 'false' });
+    if (o.novo) el.innerHTML = `<span class="n">Usar “${esc(o.p)}” como novo projeto</span><span class="d">Ainda não há medições com este código</span><span class="s"></span>`;
+    else el.innerHTML = `<span class="n">${marca(o.p, q)}${o.tipo ? `<span class="tp ${esc(o.tipo)}">${esc(o.tipo)}</span>` : ''}</span><span class="d">${o.ult ? 'Última medição em ' + esc(mesLbl(o.ult)) : 'Sem medição recente'}</span>` +
+      `<span class="s"><b>${o.v12 ? esc(brlK(o.v12)) : '—'}</b>12 meses</span>`;
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); escolher(o); });
+    el.addEventListener('pointermove', () => mover(i, false));
+    return el;
+  }
+  function desenhar() {
+    const bruto = inp.value.trim(), q = semAcento(bruto);
+    let titulo, total;
+    if (!q) {
+      itens = idx.filter((o) => o.uso).sort((a, b) => b.uso - a.uso).slice(0, 6);
+      if (!itens.length) itens = idx.slice().sort((a, b) => b.v12 - a.v12).slice(0, 6);
+      titulo = 'Mais usados'; total = itens.length;
+    } else {
+      const ach = idx.filter((o) => o.k.includes(q)).sort((a, b) => (a.k.startsWith(q) ? 0 : 1) - (b.k.startsWith(q) ? 0 : 1) || b.uso - a.uso || b.v12 - a.v12 || a.p.localeCompare(b.p));
+      total = ach.length; itens = ach.slice(0, 8); titulo = total ? (total === 1 ? '1 projeto' : total + ' projetos') : '';
+      if (!idx.some((o) => o.k === q)) itens.push({ p: bruto, novo: true });
+    }
+    const kids = [];
+    if (titulo) kids.push(h('div', { class: 'cbx-gr' }, titulo));
+    itens.forEach((o, i) => kids.push(op(o, i, q)));
+    if (!itens.length) kids.push(h('div', { class: 'cbx-vz' }, 'Digite o código do projeto, por exemplo MOMES/142.'));
+    if (total > 8) kids.push(h('div', { class: 'cbx-rod' }, 'Mostrando 8 de ' + total + '. Digite mais para refinar.'));
+    pn.replaceChildren(...kids);
+    ativo = -1; if (itens.length && q) mover(0, false);
+  }
+  function mover(i, rolar) {
+    const els = pn.querySelectorAll('.cbx-op'); if (!els.length) return;
+    ativo = (i + els.length) % els.length;
+    els.forEach((e, j) => e.setAttribute('aria-selected', String(j === ativo)));
+    inp.setAttribute('aria-activedescendant', els[ativo].id);
+    if (rolar) els[ativo].scrollIntoView({ block: 'nearest' });
+  }
+  function abrir() { desenhar(); pn.hidden = false; posCbx(wrap, pn); inp.setAttribute('aria-expanded', 'true'); }
+  function fechar() { pn.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); }
+  function escolher(o) {
+    inp.value = o.p; fechar();
+    if (!o.novo && o.tipo && opt.tipo && [...opt.tipo.options].some((x) => x.value === o.tipo)) opt.tipo.value = o.tipo;
+    inp.dispatchEvent(new Event('change', { bubbles: true })); if (opt.depois) opt.depois();
+  }
+  inp.addEventListener('click', () => { if (pn.hidden) abrir(); });
+  inp.addEventListener('input', (e) => { if (e.isTrusted) { if (pn.hidden) abrir(); else desenhar(); } });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (pn.hidden) abrir(); mover(ativo + 1, true); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); mover(ativo - 1, true); }
+    else if (e.key === 'Enter' && !pn.hidden && ativo >= 0 && itens[ativo]) { e.preventDefault(); escolher(itens[ativo]); }
+    else if (e.key === 'Escape' && !pn.hidden) { e.stopPropagation(); fechar(); }
+  });
+  inp.addEventListener('blur', () => setTimeout(fechar, 120));
+  return wrap;
+}
 function formMedicao(ed) {
   const v = ed || { mes: '', ini: '', fim: '', item: '10', status_fr: 'Pendente', status_processo: 'Pendente', tipo_projeto: 'Opex', incidencia: 'Recorrente' };
   const cts = D.todos;
-  const dlp = h('datalist', { id: 'dl-proj' }, [...new Set(D.med.map((r) => r.projeto))].sort().map((p) => h('option', { value: p })));
   const I = (t, val, extra) => h('input', { class: 'i', type: t || 'text', value: val == null ? '' : val, ...(extra || {}) });
   const f = {
     contrato: I('text', v.contrato, { list: 'dl-ct', inputmode: 'numeric', placeholder: '46000…', autocomplete: 'off' }), fornecedor: I('text', v.fornecedor, { readonly: true }), localidade: I('text', v.localidade, { readonly: true }),
@@ -1630,12 +1722,12 @@ function formMedicao(ed) {
     } catch (e2) { btn.disabled = false; msg.className = 'fmsg e'; msg.textContent = msgErro(e2); }
   }
   const form = h('form', { class: 'card', novalidate: true },
-    h('div', { class: 'cardhead' }, h('h3', null, ed ? 'Editar lançamento' : 'Novo lançamento')), dlp,
+    h('div', { class: 'cardhead' }, h('h3', null, ed ? 'Editar lançamento' : 'Novo lançamento')),
     h('div', { class: 'form' },
       campo('m-ct', 'Contrato', comboContrato(f.contrato, cts, { ativos: !ed, depois: () => f.ini.focus() }), '', true), campo('m-forn', 'Fornecedor', f.fornecedor, 'w2'), campo('m-loc', 'Localidade', f.localidade),
       h('div', { class: 'f full' }, info),
       campo('m-ini', 'Início da medição', f.ini, '', true), campo('m-fim', 'Fim da medição', f.fim, '', true), campo('m-mes', 'Mês de referência', f.mes, '', true), campo('m-inc', 'Incidência', f.incidencia),
-      campo('m-tp', 'Tipo de projeto', f.tipo_projeto), campo('m-proj', 'Projeto / elemento', f.projeto), campo('m-cc', 'Centro de custo', f.cc), campo('m-ped', 'Nº do pedido', f.pedido, '', true), campo('m-item', 'Item', f.item, '', true),
+      campo('m-tp', 'Tipo de projeto', f.tipo_projeto), campo('m-proj', 'Projeto / elemento', comboProjeto(f.projeto, { tipo: f.tipo_projeto, depois: () => f.cc.focus() })), campo('m-cc', 'Centro de custo', f.cc), campo('m-ped', 'Nº do pedido', f.pedido, '', true), campo('m-item', 'Item', f.item, '', true),
       campo('m-fr', 'Nº da FR', f.fr), campo('m-sfr', 'Status da FR', f.status_fr), campo('m-val', 'Valor medido (R$)', f.valor, '', true), campo('m-nf', 'NF', f.nf),
       campo('m-sp', 'Status do processo', f.status_processo), campo('m-serv', 'Descrição do serviço', f.servico, 'w2'), campo('m-obs', 'Observação', f.obs, 'full')),
     msg,
