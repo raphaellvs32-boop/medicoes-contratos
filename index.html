@@ -753,7 +753,11 @@ function brlK(v) { if (v == null || isNaN(v)) return '—'; const a = Math.abs(v
 const pct = (v) => v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + n1(Math.abs(v)) + '%';
 const mesLbl = (iso) => MES[Number(iso.slice(5, 7)) - 1] + '/' + iso.slice(0, 4);
 const mesCurto = (iso) => MES[Number(iso.slice(5, 7)) - 1] + '/' + iso.slice(2, 4);
-const dataBR = (iso) => { if (!iso) return '—'; const [y, m, d] = iso.slice(0, 10).split('-'); return d + '/' + m + '/' + y; };
+/* Datas: campos só de data (AAAA-MM-DD) saem como estão; data e hora gravadas pelo banco (em UTC) são convertidas para o horário de Brasília. */
+const FUSO = 'America/Sao_Paulo';
+const dataBR = (iso) => { if (!iso) return '—'; const s = String(iso); if (s.length > 10) { const dt = new Date(s); if (!isNaN(dt)) return dt.toLocaleDateString('pt-BR', { timeZone: FUSO, day: '2-digit', month: '2-digit', year: 'numeric' }); } const [y, m, d] = s.slice(0, 10).split('-'); return d + '/' + m + '/' + y; };
+const horaBR = (iso) => { if (!iso) return ''; const dt = new Date(iso); return isNaN(dt) ? '' : dt.toLocaleTimeString('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit' }); };
+const dataHoraBR = (iso) => iso ? dataBR(iso) + ' ' + horaBR(iso) : '—';
 const hojeISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const r2 = (v) => Math.round(v * 100) / 100;
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -1126,9 +1130,9 @@ function quando(iso) {
   const d = new Date(iso), s = (Date.now() - d.getTime()) / 1000;
   if (s < 60) return 'agora';
   if (s < 3600) return 'há ' + Math.floor(s / 60) + ' min';
-  const hh = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  if (s < 86400 && d.getDate() === new Date().getDate()) return 'hoje ' + hh;
-  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + hh;
+  const hh = horaBR(iso);
+  if (s < 86400 && dataBR(d.toISOString()) === dataBR(new Date().toISOString())) return 'hoje ' + hh;
+  return d.toLocaleDateString('pt-BR', { timeZone: FUSO, day: '2-digit', month: '2-digit' }) + ' ' + hh;
 }
 function desenharFeed(novoId) {
   const box = $('#feed-lista'); if (!box) return;
@@ -1445,7 +1449,7 @@ PAGES.medicao = (main) => {
     area.replaceChildren(tabela([
       { t: 'Mês ref.', v: (l) => l.mes ? mesLbl(l.mes) : 'sem mês' }, { t: 'Contrato', v: (l) => l.contrato || '—' }, { t: 'Fornecedor', v: (l) => l.fornecedor || '—' }, { t: 'Pedido', v: (l) => h('span', { class: 'mono' }, (l.pedido || '—') + (l.item ? ' / ' + l.item : '')) },
       { t: 'FR', v: (l) => h('span', { class: 'mono' }, l.fr || '—') }, { t: 'Status FR', v: (l) => l.status_fr ? chip(l.status_fr, l.status_fr === 'Aprovada' ? 0 : l.status_fr === 'Cancelada' ? 1 : 2) : '—' }, { t: 'Valor', num: true, v: (l) => brl(l.valor) },
-      { t: 'Processo', v: (l) => l.status_processo ? chip(l.status_processo, l.status_processo === 'Concluído' ? 0 : 2) : '—' }, { t: 'Origem', v: (l) => l.origem === 'planilha' ? 'Planilha' : (l.criado_nome || 'Sistema') + ' · ' + dataBR(l.criado_em) },
+      { t: 'Processo', v: (l) => l.status_processo ? chip(l.status_processo, l.status_processo === 'Concluído' ? 0 : 2) : '—' }, { t: 'Origem', v: (l) => l.origem === 'planilha' ? 'Planilha' : (l.criado_nome || 'Sistema') + ' · ' + dataHoraBR(l.criado_em) },
       { t: '', v: (l) => pode_ ? h('span', { class: 'toolbar' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.editLanc = l.id; render(); window.scrollTo(0, 0); } }, 'Editar'),
           (l.origem === 'sistema' || admin) ? btnExcluir(async () => { try { const r = await q(SB.from('medicoes').delete().eq('id', l.id).select('id')); if (!r.length) throw new Error('0 rows'); DB.medicoes = DB.medicoes.filter((x) => x.id !== l.id); calcular(); toast('Lançamento excluído.'); render(); } catch (e) { toast(msgErro(e), 'e'); } }) : null) : '' }
     ], atuais, UI, 'pgMed', UI.medOrig === 'todas' ? 'Nada encontrado.' : 'Nenhum lançamento feito no sistema ainda. Os lançamentos aparecem aqui assim que forem salvos.'));
@@ -1630,7 +1634,7 @@ function formContrato(c) {
       campo('c-st', 'Status', f.status), novo ? null : campo('c-adv', 'Aditivo de valor (R$)', adV), novo ? null : campo('c-adf', 'Aditivo de prazo: novo fim', adF),
       campo('c-obs', 'Observação', f.observacao, 'full')),
     novo ? null : h('p', { class: 'cap muted' }, 'Os lançamentos feitos na página Medição somam ao custo incorrido do SAP. Para encerrar, mude o status para Encerrado.'),
-    hist.length ? h('div', { class: 'log' }, h('b', null, 'Histórico'), hist.slice().reverse().slice(0, 10).map((x) => h('span', null, dataBR(x.em) + ' · ' + (x.por_nome || 'sistema') + ' · ' + x.acao))) : null,
+    hist.length ? h('div', { class: 'log' }, h('b', null, 'Histórico'), hist.slice().reverse().slice(0, 10).map((x) => h('span', null, dataHoraBR(x.em) + ' · ' + (x.por_nome || 'sistema') + ' · ' + x.acao))) : null,
     msg,
     h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => { UI.editCt = null; render(); } }, 'Cancelar'), h('button', { class: 'btn pri', type: 'submit' }, novo ? 'Cadastrar contrato' : 'Salvar alterações')));
   form.addEventListener('submit', enviar);
@@ -1876,7 +1880,7 @@ function cfgDados(main) {
       cfg.fixo ? null : h('div', { class: 'actions' }, btnExcluir(() => { try { localStorage.removeItem(CFG_KEY); } catch (e) {} SB.auth.signOut().finally(() => location.reload()); }, 'Trocar banco deste computador'))),
     card('Exportar', null, h('p', { class: 'cap muted' }, 'Arquivos CSV para abrir no Excel. O backup completo do banco fica no próprio Supabase (Database › Backups).'),
       h('div', { class: 'toolbar' }, h('button', { class: 'btn', type: 'button', onclick: () => exportarLanc(DB.medicoes) }, 'Medições (todas)'), h('button', { class: 'btn', type: 'button', onclick: csvContratos }, 'Contratos'))),
-    card('Auditoria', null, tabela([{ t: 'Quando', v: (l) => dataBR(l.em) + ' ' + String(l.em).slice(11, 16) }, { t: 'Usuário', v: (l) => l.por_nome || '—' }, { t: 'Ação', v: (l) => l.acao }, { t: 'Detalhe', v: (l) => l.detalhe || '' }], DB.log, UI, 'pgLog', 'Nenhuma ação registrada ainda.')));
+    card('Auditoria', null, tabela([{ t: 'Quando', v: (l) => dataHoraBR(l.em) }, { t: 'Usuário', v: (l) => l.por_nome || '—' }, { t: 'Ação', v: (l) => l.acao }, { t: 'Detalhe', v: (l) => l.detalhe || '' }], DB.log, UI, 'pgLog', 'Nenhuma ação registrada ainda.')));
 }
 
 /* ---------- Minha conta ---------- */
