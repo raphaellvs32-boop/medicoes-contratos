@@ -662,6 +662,32 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
 .cbx-info b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
 .cbx-info.ok { color: var(--brand-ink); } .cbx-info.ok b { color: var(--deep); }
 .cbx-op .kd { font-family: var(--font); font-size: 11px; color: var(--faint); font-weight: 500; }
+
+/* ================= Acabou de acontecer: faixa de cotação nas cores da página ================= */
+.vx-tk { display: flex; align-items: stretch; height: 48px; border-radius: 16px; overflow: hidden; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); }
+.vx-tk-fixo { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 12px; background: var(--tint); border-right: 1px solid rgba(132,189,0,.28); }
+.vx-tk-fixo b { font-size: 13px; font-weight: 600; color: var(--deep); white-space: nowrap; }
+.vx-tk-fixo .aovivo { background: #fff; }
+.vx-tk-jan { position: relative; flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 40px), transparent); }
+.vx-tk-tr { display: flex; align-items: center; height: 100%; width: max-content; }
+.vx-tk-tr.rola { animation: tkrola var(--dur, 60s) linear infinite; }
+.vx-tk:hover .vx-tk-tr, .vx-tk:focus-within .vx-tk-tr { animation-play-state: paused; }
+@keyframes tkrola { to { transform: translateX(-50%); } }
+.vx-tk-it { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; height: 100%; white-space: nowrap; font-size: 13px; color: var(--fg); border-radius: 8px; }
+.vx-tk-it b { font-weight: 600; }
+.vx-tk-it .s { color: var(--muted); }
+.vx-tk-it .v { font-family: var(--mono); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg); }
+.vx-tk-it .q { font-size: 12px; font-weight: 500; }
+.vx-tk-it .q.tk-pos { color: #2F8F4E; } .vx-tk-it .q.tk-neg { color: var(--bad); } .vx-tk-it .q.tk-inf { color: var(--info); }
+.vx-tk-it .seta { font-size: 10px; }
+.vx-tk-sep { display: inline-flex; align-items: center; padding: 0 12px 0 16px; height: 100%; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-ink); white-space: nowrap; }
+.vx-tk-sep::before { content: ""; width: 1px; height: 18px; background: rgba(28,38,48,.12); margin-right: 12px; }
+.vx-tk-tr > .vx-tk-sep:first-child::before { display: none; }
+.vx-tk-it.novo { animation: tknovo 2.6s var(--ease); }
+@keyframes tknovo { 0%, 35% { background: rgba(132,189,0,.24); } 100% { background: transparent; } }
+.vx-tk-vazio { display: flex; align-items: center; height: 100%; padding: 0 16px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 900px) { .vx-tk { border-radius: 14px; height: 44px; } .vx-tk-fixo b { display: none; } .vx-tk-fixo { padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .vx-tk-tr.rola { animation: none; } .vx-tk-jan { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .vx-tk-it.novo { animation: none; } }
 </style>
 </head>
 <body>
@@ -1170,13 +1196,35 @@ function quando(iso) {
 function desenharFeed(novoId) {
   const box = $('#feed-lista'); if (!box) return;
   const evs = DB.log.filter((e) => EVENTOS_FEED.includes(e.acao)).slice(0, 20);
-  if (!evs.length) { box.replaceChildren(h('div', { class: 'empty', style: 'width:100%' }, 'Assim que alguém lançar uma medição, aprovar uma FR ou alterar um contrato, aparece aqui.')); return; }
-  const tipo = (a) => a === 'Aprovou FR' ? 'ok' : a === 'Lançou medição' || a === 'Cadastrou contrato' ? 'novo' : a === 'Excluiu medição' ? 'del' : 'alt';
-  box.replaceChildren(...evs.map((e) => h('div', { class: 'ev' + (e._chegou && Date.now() - e._chegou < 10000 ? ' chegou' : ''), role: 'listitem', 'data-t': tipo(e.acao), title: e.acao + ' · ' + (e.detalhe || '') + ' · ' + (e.por_nome || '') },
-    h('span', { class: 'q' }, h('i'), quando(e.em) + ' · ' + (e.por_nome || 'sistema')), h('span', { class: 'o' }, h('b', null, e.acao), e.detalhe ? ' · ' + e.detalhe : ''))));
-  if (novoId) box.scrollTo({ left: 0, behavior: 'smooth' });
+  if (!evs.length) { box.replaceChildren(h('div', { class: 'vx-tk-vazio' }, 'Assim que alguém lançar uma medição, aprovar uma FR ou alterar um contrato, aparece aqui.')); return; }
+  const GRUPOS = [['Medições', (a) => /medição/.test(a)], ['FR', (a) => a === 'Aprovou FR'], ['Contratos', (a) => /contrato/.test(a)]];
+  const seta = (a) => a === 'Excluiu medição' ? ['tk-neg', '▼'] : a === 'Aprovou FR' ? ['tk-pos', '✓'] : /^(Lançou|Cadastrou)/.test(a) ? ['tk-pos', '▲'] : ['tk-inf', '●'];
+  const partes = (e) => {
+    const p = String(e.detalhe || '').split(' · ').filter(Boolean);
+    const valor = p.length && /^R\$/.test(p[p.length - 1]) ? p.pop() : '';
+    let meio;
+    if (e.acao === 'Aprovou FR') meio = p.join(' · ');
+    else if (/medição/.test(e.acao)) { const ped = p.find((x) => /^pedido/.test(x)), forn = p[2]; meio = [forn ? nomeBonito(forn) : null, ped].filter(Boolean).join(' · ') || p.join(' · '); }
+    else if (/contrato/.test(e.acao)) meio = [p[0], p[1] ? nomeBonito(p[1]) : null].filter(Boolean).join(' · ');
+    else meio = p.join(' · ');
+    return { meio, valor };
+  };
+  const quem = (n) => String(n || 'sistema').split(/\s+/).slice(0, 2).join(' ');
+  const item = (e, copia) => {
+    const { meio, valor } = partes(e), [cor, s] = seta(e.acao), novo = e._chegou && Date.now() - e._chegou < 10000;
+    return h('span', { class: 'vx-tk-it' + (novo ? ' novo' : ''), role: copia ? null : 'listitem', 'aria-hidden': copia ? 'true' : null, title: e.acao + ' · ' + (e.detalhe || '') + ' · ' + (e.por_nome || 'sistema') + ' · ' + quando(e.em) },
+      h('b', null, e.acao), meio ? h('span', { class: 's' }, meio) : null, valor ? h('span', { class: 'v' }, valor) : null,
+      h('span', { class: 'q ' + cor }, h('span', { class: 'seta', 'aria-hidden': 'true' }, s), ' ' + quando(e.em) + ' · ' + quem(e.por_nome)));
+  };
+  const montar = (copia) => { const out = []; for (const [g, f] of GRUPOS) { const l = evs.filter((e) => f(e.acao)); if (!l.length) continue; out.push(h('span', { class: 'vx-tk-sep', 'aria-hidden': 'true' }, g)); l.forEach((e) => out.push(item(e, copia))); } return out; };
+  const tr = h('div', { class: 'vx-tk-tr' }, ...montar(false));
+  box.replaceChildren(tr);
+  requestAnimationFrame(() => {
+    if (!tr.isConnected || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (tr.scrollWidth > box.clientWidth + 8) { tr.append(...montar(true)); tr.style.setProperty('--dur', Math.max(25, Math.round(tr.scrollWidth / 2 / 45)) + 's'); tr.classList.add('rola'); }
+  });
 }
-setInterval(() => { if (ESTADO === 'app' && !$('#feed-lista .chegou')) desenharFeed(); }, 60000);
+setInterval(() => { if (ESTADO === 'app' && !$('#feed-lista .novo')) desenharFeed(); }, 60000);
 function seloAoVivo() {
   const s = $('#feed-selo'); if (s) { s.className = 'aovivo' + (AOVIVO ? '' : ' off'); s.lastChild.textContent = AOVIVO ? 'ao vivo' : 'atualiza ao abrir'; }
   const hs = $('#hdr-sync'); if (hs) hs.textContent = AOVIVO ? '· ao vivo' : (DB.carregado_em ? '· atualizado ' + DB.carregado_em.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '· online');
@@ -1443,11 +1491,11 @@ PAGES.inicio = (main) => {
     eq.length ? h('div', { class: 'vx-team' }, eq.slice(0, 4).map(([n], i) => h('span', { style: 'background:' + CORES_EQ[i], title: n }, ini(n))), eq.length > 4 ? h('span', { style: 'background:#3A424D' }, '+' + (eq.length - 4)) : null) : null,
     eq.length ? h('div', { class: 'vx-tl' }, eq.slice(0, 4).map(([n, q]) => h('div', null, h('span', { title: n }, n), h('s', null, h('i', { style: 'width:' + (q / eqMax * 100) + '%' })), h('b', null, q + (q > 1 ? ' BMs' : ' BM'))))) : h('div', { class: 'vx-vazio' }, 'Nenhum lançamento no sistema nos últimos 30 dias.' + (edita('medicao') ? ' Use Pedido e FR para lançar.' : '')));
   // acabou de acontecer
-  const feedC = h('section', { class: 'vx-g vx-c12', id: 'card-feed' },
-    h('div', { class: 'vx-hd' }, h('h2', null, 'Acabou de acontecer'), h('span', { class: 'aovivo' + (AOVIVO ? '' : ' off'), id: 'feed-selo' }, h('span', { class: 'pulse' }), AOVIVO ? 'ao vivo' : 'atualiza ao abrir')),
-    h('div', { class: 'feed', id: 'feed-lista', role: 'list', 'aria-label': 'Últimas ações no sistema' }));
+  const feedC = h('section', { class: 'vx-tk', id: 'card-feed', 'aria-label': 'Acabou de acontecer' },
+    h('div', { class: 'vx-tk-fixo' }, h('span', { class: 'aovivo' + (AOVIVO ? '' : ' off'), id: 'feed-selo' }, h('span', { class: 'pulse' }), AOVIVO ? 'ao vivo' : 'atualiza ao abrir'), h('b', null, 'Acabou de acontecer')),
+    h('div', { class: 'vx-tk-jan', id: 'feed-lista', role: 'list', 'aria-label': 'Últimas ações no sistema' }));
   const inst = cartaoInstalar();
-  main.append(mk, ...(inst ? [inst] : []), ...(mrel ? [mrel] : []), h('div', { class: 'vx-grid' }, [hero, hojeC, tiposC, farolC, pendC, darkC, equipeC, feedC].filter(Boolean).map((b, i) => rise(b, i))));
+  main.append(mk, ...(inst ? [inst] : []), ...(mrel ? [mrel] : []), feedC, h('div', { class: 'vx-grid' }, [hero, hojeC, tiposC, farolC, pendC, darkC, equipeC].filter(Boolean).map((b, i) => rise(b, i))));
   desenharFeed();
 };
 function sparkline(el, rows) {
