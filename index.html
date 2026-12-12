@@ -285,6 +285,19 @@ textarea.i { min-height: 64px; resize: vertical; }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn:focus-visible, .arow:focus-visible, .nav a:focus-visible, .iconbtn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+/* Anexos do lançamento: opção discreta à esquerda dos botões */
+.anx { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-right: auto; min-width: 0; }
+.anx-btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); padding: 7px 10px; border-radius: 10px; }
+.anx-btn:hover { color: var(--fg); background: rgba(28,38,48,.05); } .anx-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.anx-btn .ic, .anx-chip .ic { width: 15px; height: 15px; flex: none; }
+.anx-lista { display: contents; }
+.anx-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; min-width: 0; font-size: 12px; background: rgba(28,38,48,.05); color: var(--fg-2); border-radius: 99px; padding: 4px 4px 4px 10px; }
+.anx-chip.novo { background: var(--tint); color: var(--deep); }
+.anx-chip a, .anx-chip .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; min-width: 0; }
+.anx-chip a:hover { text-decoration: underline; }
+.anx-chip small { color: var(--muted); white-space: nowrap; font-size: 11px; }
+.anx-chip button { all: unset; cursor: pointer; width: 20px; height: 20px; flex: none; border-radius: 99px; display: grid; place-items: center; color: var(--muted); font-size: 14px; line-height: 1; }
+.anx-chip button:hover { background: rgba(28,38,48,.1); color: var(--fg); } .anx-chip button:focus-visible { outline: 2px solid var(--brand); }
 .pager { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--sunken); border-radius: var(--r); flex-wrap: wrap; }
 .seg button { border: 0; background: transparent; padding: 6px 11px; cursor: pointer; font-size: 12.5px; color: var(--muted); border-radius: 7px; font-weight: 500; transition: background .2s var(--ease), color .2s var(--ease); }
@@ -1131,7 +1144,8 @@ const ICONES = {
   busca: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4.2-4.2',
   conta: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0',
   sair: 'M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3M10 8l-4 4 4 4M6 12h10',
-  doc: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4'
+  doc: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',
+  clipe: 'M20.5 11.5l-8.3 8.3a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9'
 };
 function ico(nome) { const NS = 'http://www.w3.org/2000/svg'; const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.5'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', ICONES[nome]); s.append(p); return s; }
 const rise = (el, i) => { el.classList.add('rise'); el.style.setProperty('--i', i); return el; };
@@ -1544,7 +1558,7 @@ PAGES.medicao = (main) => {
       { t: 'FR', v: (l) => h('span', { class: 'mono' }, l.fr || '—') }, { t: 'Status FR', v: (l) => l.status_fr ? chip(l.status_fr, l.status_fr === 'Aprovada' ? 0 : l.status_fr === 'Cancelada' ? 1 : 2) : '—' }, { t: 'Valor', num: true, v: (l) => brl(l.valor) },
       { t: 'Processo', v: (l) => l.status_processo ? chip(l.status_processo, l.status_processo === 'Concluído' ? 0 : 2) : '—' }, { t: 'Origem', v: (l) => l.origem === 'planilha' ? 'Planilha' : (l.criado_nome || 'Sistema') + ' · ' + dataHoraBR(l.criado_em) },
       { t: '', v: (l) => pode_ ? h('span', { class: 'toolbar' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.editLanc = l.id; render(); window.scrollTo(0, 0); } }, 'Editar'),
-          (l.origem === 'sistema' || admin) ? btnExcluir(async () => { try { const r = await q(SB.from('medicoes').delete().eq('id', l.id).select('id')); if (!r.length) throw new Error('0 rows'); DB.medicoes = DB.medicoes.filter((x) => x.id !== l.id); calcular(); toast('Lançamento excluído.'); render(); } catch (e) { toast(msgErro(e), 'e'); } }) : null) : '' }
+          (l.origem === 'sistema' || admin) ? btnExcluir(async () => { try { let arqs = []; try { arqs = (await q(SB.from('anexos').select('caminho').eq('medicao_id', l.id))).map((a) => a.caminho); } catch (e0) { /* sem anexos */ } const r = await q(SB.from('medicoes').delete().eq('id', l.id).select('id')); if (!r.length) throw new Error('0 rows'); if (arqs.length) SB.storage.from('anexos').remove(arqs).catch(() => {}); DB.medicoes = DB.medicoes.filter((x) => x.id !== l.id); calcular(); toast('Lançamento excluído.'); render(); } catch (e) { toast(msgErro(e), 'e'); } }) : null) : '' }
     ], atuais, UI, 'pgMed', UI.medOrig === 'todas' ? 'Nada encontrado.' : 'Nenhum lançamento feito no sistema ainda. Os lançamentos aparecem aqui assim que forem salvos.'));
   }
   desenharLanc();
@@ -1811,9 +1825,15 @@ function formMedicao(ed) {
     try {
       const row = numMed(await q(ed ? SB.from('medicoes').update(reg).eq('id', ed.id).select(COLS_MED).single() : SB.from('medicoes').insert(reg).select(COLS_MED).single()));
       if (ed) Object.assign(ed, row); else DB.medicoes.push(row);
-      UI.editLanc = null; calcular(); toast(ed ? 'Lançamento atualizado.' : 'Medição lançada: ' + brl(reg.valor) + ' no contrato ' + reg.contrato + '.', 'ok'); render();
+      const nAnx = anx.qtd; if (nAnx) msg.textContent = 'Enviando anexos…';
+      const falhas = nAnx ? await anx.enviar(row.id) : [];
+      const okAnx = nAnx - falhas.length, txtAnx = okAnx ? ' · ' + okAnx + (okAnx > 1 ? ' anexos' : ' anexo') : '';
+      UI.editLanc = null; calcular(); render();
+      if (falhas.length) toast('Lançamento salvo, mas ' + falhas.length + (falhas.length > 1 ? ' anexos não foram enviados: ' : ' anexo não foi enviado: ') + falhas.join('; ') + '. Abra o lançamento e anexe de novo.', 'e');
+      else toast((ed ? 'Lançamento atualizado' : 'Medição lançada: ' + brl(reg.valor) + ' no contrato ' + reg.contrato) + txtAnx + '.', 'ok');
     } catch (e2) { btn.disabled = false; msg.className = 'fmsg e'; msg.textContent = msgErro(e2); }
   }
+  const anx = caixaAnexos(ed);
   const form = h('form', { class: 'card', novalidate: true },
     h('div', { class: 'cardhead' }, h('h3', null, ed ? 'Editar lançamento' : 'Novo lançamento')),
     h('div', { class: 'form' },
@@ -1824,10 +1844,74 @@ function formMedicao(ed) {
       campo('m-fr', 'Nº da FR', f.fr), campo('m-sfr', 'Status da FR', f.status_fr), campo('m-val', 'Valor medido (R$)', f.valor, '', true), campo('m-nf', 'NF', f.nf),
       campo('m-sp', 'Status do processo', f.status_processo), campo('m-serv', 'Descrição do serviço', f.servico, 'w2'), campo('m-obs', 'Observação', f.obs, 'full')),
     msg,
-    h('div', { class: 'actions' }, ed ? h('button', { class: 'btn', type: 'button', onclick: () => { UI.editLanc = null; render(); } }, 'Cancelar') : h('button', { class: 'btn', type: 'reset', onclick: () => setTimeout(() => { preencher(); msg.textContent = ''; }) }, 'Limpar'), h('button', { class: 'btn pri', type: 'submit' }, ed ? 'Salvar alteração' : 'Salvar lançamento')));
+    h('div', { class: 'actions' }, anx.el, ed ? h('button', { class: 'btn', type: 'button', onclick: () => { UI.editLanc = null; render(); } }, 'Cancelar') : h('button', { class: 'btn', type: 'reset', onclick: () => setTimeout(() => { preencher(); anx.limpar(); msg.textContent = ''; }) }, 'Limpar'), h('button', { class: 'btn pri', type: 'submit' }, ed ? 'Salvar alteração' : 'Salvar lançamento')));
   form.addEventListener('submit', enviar);
   form.addEventListener('input', () => { delete form.dataset.aviso; });
   return form;
+}
+/* ===================== Anexos do lançamento ===================== */
+const ANX_TIPOS = '.pdf,.png,.jpg,.jpeg,.webp,.xlsx,.xls,.docx,.doc,.msg,.eml,.csv,.txt,.zip';
+const ANX_MAX = 10 * 1024 * 1024, ANX_QTD = 10;
+const ANX_MIME = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', msg: 'application/vnd.ms-outlook', eml: 'message/rfc822', csv: 'text/csv', txt: 'text/plain', zip: 'application/zip' };
+const tamBR = (b) => !b ? '' : b >= 1048576 ? n1(b / 1048576) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const anxExt = (n) => (String(n).split('.').pop() || '').toLowerCase();
+async function abrirAnexo(a) {
+  const w = window.open('', '_blank');
+  try { const { data, error } = await SB.storage.from('anexos').createSignedUrl(a.caminho, 120); if (error) throw error; if (w) w.location.href = data.signedUrl; else location.href = data.signedUrl; }
+  catch (e) { if (w) w.close(); toast('Não foi possível abrir o anexo: ' + msgErro(e), 'e'); }
+}
+function caixaAnexos(ed) {
+  const novos = []; let salvos = [];
+  const lista = h('span', { class: 'anx-lista' });
+  const inp = h('input', { type: 'file', multiple: true, accept: ANX_TIPOS, hidden: true, 'aria-hidden': 'true', tabindex: '-1' });
+  const rot = h('span', null, 'Anexar arquivo');
+  const btn = h('button', { class: 'anx-btn', type: 'button', title: 'PDF, imagem, Excel, Word ou e-mail · até 10 MB cada', onclick: () => inp.click() }, ico('clipe'), rot);
+  async function removerSalvo(a) {
+    if (!confirm('Remover o anexo "' + a.nome + '"?')) return;
+    try { await q(SB.from('anexos').delete().eq('id', a.id).select('id')); await SB.storage.from('anexos').remove([a.caminho]); salvos = salvos.filter((x) => x.id !== a.id); desenhar(); toast('Anexo removido.', 'ok'); }
+    catch (e) { toast(msgErro(e), 'e'); }
+  }
+  function desenhar() {
+    lista.replaceChildren(
+      ...salvos.map((a) => h('span', { class: 'anx-chip', title: a.nome + (a.tamanho ? ' · ' + tamBR(a.tamanho) : '') + (a.criado_nome ? ' · ' + a.criado_nome : '') + (a.criado_em ? ' · ' + dataHoraBR(a.criado_em) : '') },
+        ico('clipe'), h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); abrirAnexo(a); } }, a.nome),
+        h('button', { type: 'button', 'aria-label': 'Remover ' + a.nome, title: 'Remover', onclick: () => removerSalvo(a) }, '×'))),
+      ...novos.map((f, i) => h('span', { class: 'anx-chip novo', title: f.name + ' · ' + tamBR(f.size) + ' · enviado ao salvar' },
+        h('span', { class: 'n' }, f.name), h('small', null, tamBR(f.size)),
+        h('button', { type: 'button', 'aria-label': 'Tirar ' + f.name, title: 'Tirar', onclick: () => { novos.splice(i, 1); desenhar(); } }, '×'))));
+    rot.textContent = novos.length + salvos.length ? 'Anexar mais' : 'Anexar arquivo';
+  }
+  inp.addEventListener('change', () => {
+    const recusados = [];
+    for (const f of inp.files) {
+      if (novos.length + salvos.length >= ANX_QTD) { recusados.push('até ' + ANX_QTD + ' anexos por lançamento'); break; }
+      if (f.size > ANX_MAX) { recusados.push(f.name + ' passa de 10 MB'); continue; }
+      if (!ANX_MIME[anxExt(f.name)]) { recusados.push(f.name + ' não é um tipo aceito'); continue; }
+      if (!novos.some((x) => x.name === f.name && x.size === f.size)) novos.push(f);
+    }
+    inp.value = ''; desenhar(); if (recusados.length) toast('Não anexado: ' + recusados.join('; ') + '.', 'e');
+  });
+  if (ed && ed.id) q(SB.from('anexos').select('id,nome,caminho,tamanho,tipo,criado_nome,criado_em').eq('medicao_id', ed.id).order('criado_em')).then((r) => { salvos = r || []; desenhar(); }).catch(() => {});
+  return {
+    el: h('div', { class: 'anx' }, btn, inp, lista),
+    get qtd() { return novos.length; },
+    limpar() { novos.length = 0; desenhar(); },
+    async enviar(medId) {
+      const falhas = [];
+      for (const f of novos.slice()) {
+        const seguro = norm(f.name).replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-').slice(-80) || 'arquivo';
+        const caminho = medId + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '-' + seguro;
+        try {
+          const { error } = await SB.storage.from('anexos').upload(caminho, f, { contentType: ANX_MIME[anxExt(f.name)] || 'application/octet-stream', upsert: false });
+          if (error) throw error;
+          try { await q(SB.from('anexos').insert({ medicao_id: medId, nome: f.name, caminho, tamanho: f.size, tipo: ANX_MIME[anxExt(f.name)] || null }).select('id')); }
+          catch (e) { await SB.storage.from('anexos').remove([caminho]); throw e; }
+          novos.splice(novos.indexOf(f), 1);
+        } catch (e) { falhas.push(f.name + ' (' + msgErro(e) + ')'); }
+      }
+      return falhas;
+    }
+  };
 }
 function baixar(nome, texto, tipo) { const b = new Blob([texto], { type: tipo }); const a = h('a', { href: URL.createObjectURL(b), download: nome }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function exportarLanc(rows) {
