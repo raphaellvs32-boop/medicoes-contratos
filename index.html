@@ -1505,7 +1505,7 @@ PAGES.inicio = (main) => {
     eq.length ? h('div', { class: 'vx-tl' }, eq.slice(0, 4).map(([n, q]) => h('div', null, h('span', { title: n }, n), h('s', null, h('i', { style: 'width:' + (q / eqMax * 100) + '%' })), h('b', null, q + (q > 1 ? ' BMs' : ' BM'))))) : h('div', { class: 'vx-vazio' }, 'Nenhum lançamento no sistema nos últimos 30 dias.' + (edita('medicao') ? ' Use Pedido e FR para lançar.' : '')));
   // acabou de acontecer
   const feedC = h('section', { class: 'vx-tk', id: 'card-feed', 'aria-label': 'Acabou de acontecer' },
-    h('div', { class: 'vx-tk-fixo' }, h('span', { class: 'aovivo' + (AOVIVO ? '' : ' off'), id: 'feed-selo' }, h('span', { class: 'pulse' }), AOVIVO ? 'ao vivo' : 'atualiza ao abrir'), h('b', null, 'Acabou de acontecer')),
+    h('div', { class: 'vx-tk-fixo' }, h('b', null, 'Acabou de acontecer')),
     h('div', { class: 'vx-tk-jan', id: 'feed-lista', role: 'list', 'aria-label': 'Últimas ações no sistema' }));
   const inst = cartaoInstalar();
   main.append(mk, ...(inst ? [inst] : []), ...(mrel ? [mrel] : []), feedC, h('div', { class: 'vx-grid' }, [hero, hojeC, tiposC, farolC, pendC, darkC, equipeC].filter(Boolean).map((b, i) => rise(b, i))));
