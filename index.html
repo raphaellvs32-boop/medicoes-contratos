@@ -305,7 +305,7 @@ textarea.i { min-height: 64px; resize: vertical; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 .legend i.line { height: 2px; width: 14px; background: var(--fg); border-radius: 1px; }
-.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 28px -12px rgba(24,24,27,.25); border-radius: var(--r); padding: 9px 11px; font-size: 12px; line-height: 1.5; z-index: 5; min-width: 170px; font-variant-numeric: tabular-nums; }
+.tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 28px -12px rgba(24,24,27,.25); border-radius: var(--r); padding: 9px 11px; font-size: 12px; line-height: 1.5; z-index: 1000; min-width: 170px; font-variant-numeric: tabular-nums; }
 .tip b { font-weight: 600; }
 
 .toast { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: #fff; padding: 11px 14px; border-radius: var(--r); box-shadow: 0 16px 32px -12px rgba(24,24,27,.35); font-size: 13px; z-index: 50; max-width: min(420px, calc(100vw - 40px)); }
@@ -983,10 +983,20 @@ const pode = (mod) => mod === 'conta' || nivel(mod) !== 'nao';
 const edita = (mod) => nivel(mod) === 'editar';
 
 /* ===================== Gráficos ===================== */
-function tip(host) {
-  const t = h('div', { class: 'tip', hidden: true }); host.append(t);
+/* Balão dos gráficos: um só, flutuando sobre a página (position: fixed), para não ser cortado pelo cartão. */
+let TIP = null;
+function tip() {
+  if (!TIP || !TIP.isConnected) { TIP = h('div', { class: 'tip', role: 'tooltip', hidden: true }); document.body.append(TIP); window.addEventListener('scroll', () => { if (TIP) TIP.hidden = true; }, { passive: true, capture: true }); }
+  const t = TIP;
   return {
-    show(ev, rows) { t.replaceChildren(...rows); t.hidden = false; const r = host.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12; if (x + t.offsetWidth > host.clientWidth) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12); t.style.left = x + 'px'; t.style.top = y + 'px'; },
+    show(ev, rows) {
+      t.replaceChildren(...rows); t.hidden = false;
+      const m = 8, g = 14, vw = document.documentElement.clientWidth, vh = window.innerHeight, w = t.offsetWidth, hh = t.offsetHeight;
+      let x = ev.clientX + g, y = ev.clientY + g;
+      if (x + w > vw - m) x = ev.clientX - w - g;
+      if (y + hh > vh - m) y = ev.clientY - hh - g;
+      t.style.left = Math.max(m, Math.min(x, vw - w - m)) + 'px'; t.style.top = Math.max(m, Math.min(y, vh - hh - m)) + 'px';
+    },
     hide() { t.hidden = true; }
   };
 }
@@ -2182,6 +2192,7 @@ PAGES.conta = (main) => {
 let ESTADO = 'iniciando';
 const TELAS = { conectar: '#f-conectar', login: '#f-login', cadastro: '#f-cadastro', pendente: '#v-pendente', carregando: '#v-carregando', iniciando: '#v-carregando' };
 function render() {
+  if (TIP) TIP.hidden = true;
   if (ESTADO !== 'app') {
     $('#v-app').hidden = true; $('#v-login').hidden = false;
     for (const [k, s] of Object.entries(TELAS)) if (k !== 'iniciando') $(s).hidden = !(TELAS[ESTADO] === s);
