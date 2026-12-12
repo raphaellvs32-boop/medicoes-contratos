@@ -538,6 +538,9 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
 .vx-pill { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 .vx-pill .trk { height: 150px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .vx-pill .pb { width: 100%; max-width: 64px; border-radius: 99px; position: relative; background: repeating-linear-gradient(-45deg, rgba(28,38,48,.07) 0 6px, rgba(28,38,48,.02) 6px 12px); }
+.vx-pill .pb.r2 { background: linear-gradient(180deg, #A6D13D, #84BD00); }
+.vx-pill .pb.r3 { background: linear-gradient(180deg, #C5E08A, #A6D13D); }
+.vx-pill .pb.r4 { background: linear-gradient(180deg, #DDEDB5, #C5E08A); }
 .vx-pill .pb.hi { background: linear-gradient(180deg, var(--brand), var(--brand-ink)); box-shadow: 0 12px 24px -12px rgba(95,138,0,.8); }
 .vx-pill .pb span { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 600; background: #fff; border: 1px solid var(--line); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
 .vx-pill small { font-size: 12px; color: var(--muted); }
@@ -1150,7 +1153,7 @@ function renderTopo() {
   const cr = $('.topline .crumb');
   if (PAGINA === 'inicio') {
     const d = new Date(), hr = d.getHours(), dia = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-    cr.textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + ' · mês fechado ' + k.mes_ref;
+    cr.textContent = dia.charAt(0).toUpperCase() + dia.slice(1);
     $('#pg-title').textContent = (hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite') + ', ' + (u.nome || '').split(/\s+/)[0] + '.';
   } else cr.textContent = 'Gestão de Contratos';
   desenharTabbar(vis, nAlert);
@@ -1449,7 +1452,7 @@ PAGES.inicio = (main) => {
   const tiposC = h('section', { class: 'vx-g vx-c5' },
     h('div', { class: 'vx-hd' }, h('h2', null, 'Medição por tipo · ' + k.ano), pode('relatorios') ? h('button', { class: 'vx-chip', type: 'button', onclick: abrirRelatorio }, 'Abrir relatório', ico('seta')) : null),
     h('div', { class: 'vx-big', style: 'font-size:30px' }, brlK(k.ytd)),
-    h('div', { class: 'vx-pills' }, tipos.map(([n, v]) => h('div', { class: 'vx-pill' }, h('div', { class: 'trk' }, h('div', { class: 'pb' + (v === tmx ? ' hi' : ''), style: 'height:' + Math.max(8, v / tmx * 100) + '%', title: n + ': ' + brl(v) }, h('span', null, curto(v)))), h('small', null, n)))));
+    h('div', { class: 'vx-pills' }, tipos.map(([n, v]) => h('div', { class: 'vx-pill' }, h('div', { class: 'trk' }, h('div', { class: 'pb ' + (v === tmx ? 'hi' : 'r' + Math.min(4, 1 + tipos.filter(([, w]) => w > v).length)), style: 'height:' + Math.max(8, v / tmx * 100) + '%', title: n + ': ' + brl(v) }, h('span', null, curto(v)))), h('small', null, n)))));
   // farol
   const tot = k.verde + k.amarelo + k.vermelho + k.vencidos || 1;
   const fz = [['verde', 'Verde', k.verde], ['amarelo', 'Amarelo', k.amarelo], ['vermelho', 'Vermelho', k.vermelho], ['vencido', 'Vencido', k.vencidos]];
