@@ -376,7 +376,7 @@ textarea.i { min-height: 64px; resize: vertical; }
 @media (prefers-reduced-motion: no-preference) { .drawer:not([hidden]) .drawer-panel { animation: entra .35s var(--ease) both; } @keyframes entra { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } } }
 @media print { .side, .topline { position: static; } .nav, .toolbar, .actions, .pager, .me { display: none !important; } .shell { grid-template-columns: 1fr; } }
 
-/* ---------- Relatório do Diretor: folhas A4, imprime/salva em PDF ---------- */
+/* ---------- Relatório: folhas A4, imprime/salva em PDF ---------- */
 .rel { position: fixed; inset: 0; z-index: 90; overflow: auto; background: #EEF1F4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .rel-bar { position: sticky; top: 0; z-index: 2; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .rel-bar .in { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -776,7 +776,7 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
     <div class="seg" role="group" aria-label="Situação do relatório"><button type="button" id="rel-rasc" aria-pressed="true">Rascunho</button><button type="button" id="rel-final" aria-pressed="false">Versão final</button></div>
     <button class="btn pri" type="button" id="rel-pdf"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar PDF</button>
   </div></div>
-  <p class="rel-tip">Ao clicar em <b>Baixar PDF</b>, escolha <b>“Salvar como PDF”</b> como destino. O arquivo sai em A4, pronto para enviar ao Diretor.</p>
+  <p class="rel-tip">Ao clicar em <b>Baixar PDF</b>, escolha <b>“Salvar como PDF”</b> como destino. O arquivo sai em A4, pronto para enviar.</p>
   <div class="rp-sheets" id="rel-sheets"></div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -2317,7 +2317,7 @@ $('#f-cadastro').addEventListener('submit', async (ev) => {
   iniciar();
 })();
 
-/* ===================== Relatório do Diretor (A4 → PDF) ===================== */
+/* ===================== Relatório (A4 → PDF) ===================== */
 const REL = { final: false };
 function relDados() {
   const k = D.k, ano = k.ano, mm = +k.mm, anoA = String(+ano - 1);
@@ -2361,11 +2361,11 @@ function relMontar() {
   };
   const spark = (s) => { const mx = Math.max(...s, 1), w = 60, hh = 16; return `<svg viewBox="0 0 ${w} ${hh}" width="22mm" height="6mm" aria-hidden="true"><polyline fill="none" stroke="#84BD00" stroke-width="1.6" stroke-linejoin="round" points="${s.map((v, i) => (i * w / Math.max(1, s.length - 1)).toFixed(1) + ',' + (hh - 1 - v / mx * (hh - 3)).toFixed(1)).join(' ')}"/></svg>`; };
   const paginas = [];
-  const draft = `<div class="rp-draft"><span>Rascunho — pendente de validação e aval do Diretor</span><span>Uso interno</span></div>`;
+  const draft = `<div class="rp-draft"><span>Rascunho — pendente de validação</span><span>Uso interno</span></div>`;
   const folha = (html) => paginas.push(html);
   const tTot = d3.sum(Object.values(R.tipos)) || 1, tipos = Object.entries(R.tipos);
   folha(`<div class="rp-mast"><div class="rp-logo"><i>MED</i><div><b>Relatório Executivo de Medições e Contratos</b><small>Medição de fornecedores (custo) · Suprimentos</small></div></div>
-    <div class="rp-meta">Competência <b>${mesNome}/${ano}</b><br>Emitido em <b>${emit}</b><br>Para <b>Diretoria</b><br>Preparado por <b>${esc(PERFIL.nome || PERFIL.email)}</b></div></div>
+    <div class="rp-meta">Competência <b>${mesNome}/${ano}</b><br>Emitido em <b>${emit}</b><br>Preparado por <b>${esc(PERFIL.nome || PERFIL.email)}</b></div></div>
   <div><div class="rp-kicker">Sumário executivo</div>
     <h1 class="rp-lead">Medimos <mark>${brlK(k.medido_mes)}</mark> em ${mesNome}${atencao ? `, e <span class="bad">${atencao} contrato${atencao > 1 ? 's' : ''}</span> pede${atencao > 1 ? 'm' : ''} ação de prazo.` : ', sem contratos vencidos ou vencendo em até ' + P.vermelho + ' dias.'}</h1>
     <p class="rp-sub">O valor ficou <b>${varMes == null ? 'sem base de comparação' : f1(Math.abs(varMes)) + '% ' + (varMes < 0 ? 'abaixo' : 'acima')}</b> de ${mesAntNome}. No acumulado de janeiro a ${mesNome} somamos <b>${brlK(k.ytd)}</b>${varYtd == null ? '' : ', ' + pct(varYtd) + ' sobre o mesmo período de ' + anoA}. <b>${cnt.v} contrato(s) já venceram</b> e seguem como vigentes, <b>${cnt.r} vencem em até ${P.vermelho} dias</b>, e <b>${k.estouradas} já passaram de 100% da verba</b>. Há <b>${brlK(k.pend_valor)}</b> em medições com processo pendente, ${brlK(p3)} delas paradas há 3 meses ou mais.</p></div>
@@ -2412,15 +2412,15 @@ function relMontar() {
       <p class="rp-note">Total ${brl(k.pend_valor)}. Travado por falta de verba (contrato em aditamento ou sem contrato): <b>${brl(k.travado)}</b>.</p></div>
     <div><div class="rp-h"><h2>Maiores pendências por fornecedor</h2></div>
       ${R.forn.length ? `<table><tbody>${R.forn.map((f) => `<tr><td>${esc(cap(f.nome))}<span class="s">${f.linhas} linhas</span></td><td class="r"><b>${brlK(f.valor)}</b></td></tr>`).join('')}</tbody></table>` : '<p class="rp-empty">Sem pendências.</p>'}</div></div>
-  <div><div class="rp-h"><h2>Decisões solicitadas ao Diretor</h2><p>em ordem de urgência</p></div>
+  <div><div class="rp-h"><h2>Decisões solicitadas</h2><p>em ordem de urgência</p></div>
     <div class="rp-dec">
       <div class="rp-dc" style="--c:#C0392B"><div><small>1 · Prazo</small><h3>${cnt.v} contrato(s) vencido(s) e ${cnt.r} vencendo em até ${P.vermelho} dias</h3><p>Definir, contrato a contrato, entre encerrar no SAP ou formalizar aditivo de prazo. Os vencidos seguem recebendo medição sem cobertura contratual.</p></div><div class="rp-opt"><span>Aprovar aditivos propostos</span><span>Encerrar e recontratar</span><span>Ajustar caso a caso</span></div></div>
       <div class="rp-dc" style="--c:#D99A2B"><div><small>2 · Verba</small><h3>${k.estouradas} contrato(s) estourado(s) e ${acaba.length} com verba que acaba antes do prazo</h3><p>Aprovar aditivos de valor${prior ? ', prioritariamente ' + prior + ',' : ''} ou reduzir o escopo medido.</p></div><div class="rp-opt"><span>Aprovar aditivos de valor</span><span>Reduzir escopo</span><span>Reavaliar no próximo mês</span></div></div>
       <div class="rp-dc" style="--c:#2F6F8A"><div><small>3 · Processo</small><h3>${brlK(p3)} em medições paradas há 3 meses ou mais</h3><p>${f0(p3q)} linhas aguardando BM, FR ou NF. Validar cobrança formal aos fornecedores e gestores responsáveis, com prazo para regularização.</p></div><div class="rp-opt"><span>Cobrar com prazo</span><span>Escalar aos gestores</span><span>Ajustar caso a caso</span></div></div>
     </div></div>
   <p class="rp-note">Fonte: banco do sistema (Supabase), dados carregados em ${DB.carregado_em ? DB.carregado_em.toLocaleString('pt-BR') : emit}. Histórico importado da planilha até 19/11/2026. Prazos contados em ${emit}. Parâmetros de alerta: amarelo ${P.amarelo} dias, vermelho ${P.vermelho} dias, verba ${P.verba1}% e ${P.verba2}%.</p>
-  <div class="rp-obs"><h2>Observações do Diretor</h2><i></i><i></i><i></i></div>
-  <div class="rp-sign"><div><b>${esc(PERFIL.nome || PERFIL.email)}</b>Elaborado por · Suprimentos<br>Data: ${emit}</div><div><b>&nbsp;</b>Aprovado por · Diretor<br>Data: ____/____/______</div></div>`);
+  <div class="rp-obs"><h2>Observações</h2><i></i><i></i><i></i></div>
+  <div class="rp-sign"><div><b>${esc(PERFIL.nome || PERFIL.email)}</b>Elaborado por · Suprimentos<br>Data: ${emit}</div><div><b>&nbsp;</b>Aprovado por<br>Data: ____/____/______</div></div>`);
   const tot = paginas.length;
   $('#rel-sheets').innerHTML = paginas.map((c, i) => `<section class="rp-page">${draft}${c}<div class="rp-foot"><span>Medições e Contratos · Relatório executivo · ${mesNome}/${ano}</span><span>Emitido em ${emit} · página ${i + 1} de ${tot}</span></div></section>`).join('');
   $('#rel-sub').textContent = mesNome + '/' + ano + ' · ' + tot + ' páginas A4';
