@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Medições e Contratos",
   "short_name": "Medições",
-  "description": "Medição de fornecedores, contratos e verba: lançamento de Pedido e FR, farol de vencimento, alertas e relatório da Diretoria.",
+  "description": "Medição de fornecedores, contratos e verba: lançamento de Pedido e FR, farol de vencimento, alertas e relatórios.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./#inicio",
@@ -22,6 +22,6 @@
     { "name": "Lançar Pedido e FR", "short_name": "Lançar", "url": "./?acao=lancar#medicao", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "Alertas", "url": "./#alertas", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "Contratos", "url": "./#contratos", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Relatório do Diretor", "short_name": "Relatório", "url": "./?acao=relatorio#relatorios", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    { "name": "Relatório", "short_name": "Relatório", "url": "./?acao=relatorio#relatorios", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

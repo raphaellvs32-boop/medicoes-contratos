@@ -772,7 +772,7 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
 <div class="rel" id="v-rel" hidden role="dialog" aria-modal="true" aria-labelledby="rel-tt">
   <div class="rel-bar"><div class="in">
     <button class="btn sm" type="button" id="rel-voltar">← Voltar</button>
-    <h2 id="rel-tt">Relatório do Diretor<small id="rel-sub"></small></h2>
+    <h2 id="rel-tt">Relatório<small id="rel-sub"></small></h2>
     <div class="seg" role="group" aria-label="Situação do relatório"><button type="button" id="rel-rasc" aria-pressed="true">Rascunho</button><button type="button" id="rel-final" aria-pressed="false">Versão final</button></div>
     <button class="btn pri" type="button" id="rel-pdf"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar PDF</button>
   </div></div>
@@ -1186,7 +1186,7 @@ function abrirMenuCel() {
   const vis = MODULOS.filter(([m]) => pode(m));
   const lk = (m, n) => h('a', { href: '#' + m, 'aria-current': PAGINA === m ? 'page' : null, onclick: fecharMenuCel }, ico(m), n);
   $('#msheet-list').replaceChildren(...vis.map(([m, n]) => lk(m, n)), lk('conta', 'Minha conta'),
-    pode('relatorios') ? h('button', { type: 'button', onclick: () => { fecharMenuCel(); abrirRelatorio(); } }, ico('doc'), 'Relatório do Diretor (PDF)') : null,
+    pode('relatorios') ? h('button', { type: 'button', onclick: () => { fecharMenuCel(); abrirRelatorio(); } }, ico('doc'), 'Relatório (PDF)') : null,
     podeInstalar() ? h('button', { class: 'inst', type: 'button', onclick: () => { fecharMenuCel(); instalarApp(); } }, ico('lancar'), 'Instalar aplicativo') : null,
     h('button', { class: 'sai', type: 'button', onclick: () => { fecharMenuCel(); fecharLancador(); sair(); } }, ico('sair'), 'Sair'));
   $('#msheet').hidden = false; $('#msheet-bg').hidden = false;
@@ -2448,7 +2448,7 @@ addEventListener('resize', () => { if (!$('#v-rel').hidden) relZoom(); });
 function cartaoRelatorio() {
   return h('div', { class: 'rel-cta' },
     h('i', null, (() => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.innerHTML = '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'; return s; })()),
-    h('div', null, h('b', null, 'Relatório do Diretor · ' + D.k.mes_ref), h('span', null, 'Sumário, farol, verba, pendências e decisões em A4, pronto para baixar em PDF.')),
+    h('div', null, h('b', null, 'Relatório · ' + D.k.mes_ref), h('span', null, 'Sumário, farol, verba, pendências e decisões em A4, pronto para baixar em PDF.')),
     h('button', { class: 'btn pri', type: 'button', onclick: abrirRelatorio }, 'Abrir relatório'));
 }
 
