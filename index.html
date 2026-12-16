@@ -733,6 +733,77 @@ button.vx-mini { cursor: pointer; transition: background .2s var(--ease), border
 .vx-tk-vazio { display: flex; align-items: center; height: 100%; padding: 0 16px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 900px) { .vx-tk { border-radius: 14px; height: 44px; } .vx-tk-fixo b { display: none; } .vx-tk-fixo { padding: 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .vx-tk-tr.rola { animation: none; } .vx-tk-jan { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .vx-tk-it.novo { animation: none; } }
+/* Contratos: tabela com painel e cartões */
+.btn.gh { border-color: transparent; background: transparent; color: var(--brand-ink); } .btn.gh:hover { background: var(--brand-tint); border-color: transparent; }
+.ct-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.ct-sub { font-size: var(--fs-cap); }
+.ct-dist { display: flex; gap: 2px; height: 8px; border-radius: 99px; overflow: hidden; }
+.ct-dist button { all: unset; cursor: pointer; min-width: 4px; transition: filter .15s var(--ease); } .ct-dist button:hover { filter: brightness(1.12); } .ct-dist button:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.ct-leg { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--fg-2); }
+.ct-leg button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; } .ct-leg button:hover b { text-decoration: underline; } .ct-leg button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.ct-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.ct-tb .ct-loc { width: auto; flex: 0 0 auto; }
+.ct-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.ct-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 500; color: var(--fg-2); cursor: pointer; transition: background .15s var(--ease), border-color .15s var(--ease); }
+.ct-chip b { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); }
+.ct-chip:hover { border-color: #C9CED4; } .ct-chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: #fff; } .ct-chip[aria-pressed="true"] b { color: var(--brand); }
+.ct-chip:focus-visible, .ct-row:focus-visible, .ct-card:focus-visible, .ct-mini:focus-visible, .ct-gh:focus-visible, .ct-ord:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ct-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font); font-size: 11.5px; font-weight: 500; padding: 2px 9px; border-radius: 999px; white-space: nowrap; background: var(--sunken); color: var(--fg-2); }
+.ct-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ct-pill[data-c="vencido"] { background: var(--red-tint); color: var(--red-dark); } .ct-pill[data-c="vermelho"] { background: var(--red-tint); color: var(--red); }
+.ct-pill[data-c="amarelo"] { background: var(--yellow-tint); color: var(--yellow-ink); } .ct-pill[data-c="verde"] { background: var(--brand-tint); color: var(--green-ink); }
+.ct-t th { padding: 0; } .ct-t th:not(:has(button)) { padding: 8px 10px; }
+.ct-ord { all: unset; cursor: pointer; display: block; padding: 8px 10px; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; } .ct-ord:hover { color: var(--fg); } .ct-ord span { color: var(--line); } th[aria-sort] .ct-ord, th[aria-sort] .ct-ord span { color: var(--brand-ink); }
+.ct-t td:first-child { font-family: var(--font); }
+.ct-row { cursor: pointer; } .ct-row td { vertical-align: middle; }
+.ct-fc, .ct-pz { max-width: 280px !important; } .ct-fc span, .ct-pz span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.ct-fn { color: var(--fg); font-weight: 500; } .ct-n { font-size: 11.5px; color: var(--muted); }
+.ct-sv { max-width: 220px !important; }
+.ct-pz span[data-c="vencido"], .ct-n span[data-c="vencido"], .ct-cp span[data-c="vencido"], .ct-pzl span[data-c="vencido"] { color: var(--red-dark); font-weight: 600; }
+.ct-pz span[data-c="vermelho"], .ct-n span[data-c="vermelho"], .ct-cp span[data-c="vermelho"], .ct-pzl span[data-c="vermelho"] { color: var(--red); }
+.ct-vb { white-space: nowrap; } .ct-vbar { display: inline-block; width: 90px; height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; vertical-align: middle; margin-right: 8px; } .ct-vbar i { display: block; height: 100%; border-radius: 3px; }
+.ct-neg { color: var(--red) !important; } .ct-ordm { display: none; }
+.ct-spk { display: block; }
+.ct-rod { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; margin-top: 10px; }
+.ct-btools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; background: var(--sunken); border-radius: var(--r); font-size: 12px; }
+.ct-g { border-bottom: 1px solid var(--line-2); padding-bottom: 14px; } .ct-g.fech { padding-bottom: 0; } .ct-g:last-child { border-bottom: 0; }
+.ct-gh { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 2px; cursor: pointer; font-size: 13px; border-radius: 6px; }
+.ct-chev { display: inline-block; width: 12px; color: var(--faint); font-size: 16px; line-height: 1; transition: transform .2s var(--ease); } .ct-gh[aria-expanded="true"] .ct-chev { transform: rotate(90deg); }
+.ct-gn { background: var(--sunken); border-radius: 999px; padding: 1px 8px; font-size: 11px; }
+.ct-gs { font-size: 12px; } .ct-gx { font-size: 11.5px; color: var(--yellow-ink); background: var(--yellow-tint); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.ct-prev { flex: 1; display: flex; gap: 3px; justify-content: flex-end; flex-wrap: wrap; max-height: 8px; overflow: hidden; min-width: 0; } .ct-prev i { width: 6px; height: 6px; border-radius: 50%; display: block; margin-top: 1px; }
+.ct-ga { font-size: 12px; color: var(--brand-ink); font-weight: 500; white-space: nowrap; } .ct-gh:hover .ct-ga { text-decoration: underline; }
+.ct-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; } .ct-grade.gm { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
+.ct-card { border: 1px solid var(--line); border-top: 3px solid var(--x); border-radius: var(--r-lg); padding: 14px; display: grid; gap: 10px; cursor: pointer; background: var(--surface); transition: transform .15s var(--ease), box-shadow .15s var(--ease); min-width: 0; }
+.ct-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(24,24,27,.35); }
+.ct-ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; } .ct-ch .ct-fn { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
+.ct-ch .ct-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-cm { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; } .ct-cs { display: grid; gap: 3px; font-size: 11.5px; } .ct-cs b { font-size: 15px; font-weight: 600; color: var(--fg); }
+.ct-cp { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--line-2); padding-top: 8px; }
+.ct-mini { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; border: 1px solid var(--line); border-left: 3px solid var(--x); border-radius: 10px; padding: 5px 12px 5px 6px; cursor: pointer; background: var(--surface); transition: background .15s var(--ease); min-width: 0; }
+.ct-mini:hover { background: var(--sunken); } .ct-mi { min-width: 0; } .ct-mi > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ct-mi .ct-fn { font-size: 12.5px; } .ct-mini > b { font-size: 12.5px; font-weight: 600; }
+.ct-mais { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 12px; flex-wrap: wrap; }
+/* painel do contrato */
+.ct-panel { width: min(520px, 100vw); grid-template-rows: auto 1fr auto; }
+.ct-panel .drawer-head h2 { margin-top: 6px; line-height: 1.25; }
+.ct-aviso { border-radius: var(--r); padding: 10px 12px; font-size: 13px; line-height: 1.45; background: var(--yellow-tint); color: var(--yellow-ink); } .ct-aviso[data-lv="r"] { background: var(--red-tint); color: var(--red-dark); }
+.ct-kps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ct-kp { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 2px; align-content: start; font-size: 12px; color: var(--muted); } .ct-kp b { font-size: 16px; font-weight: 600; color: var(--fg); } .ct-kp small { font-size: 11px; }
+.ct-sec { display: grid; gap: 8px; } .ct-sec h4 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.ct-pzbar { position: relative; height: 6px; border-radius: 3px; background: var(--line-2); margin-top: 14px; } .ct-pzbar i { display: block; height: 100%; border-radius: 3px; }
+.ct-pzbar b { position: absolute; top: -16px; transform: translateX(-50%); font-size: 10.5px; font-weight: 600; color: var(--fg); white-space: nowrap; } .ct-pzbar b[data-p="fim"] { transform: translateX(-100%); } .ct-pzbar b[data-p="fim"]::after { left: 100%; } .ct-pzbar b[data-p="ini"] { transform: none; } .ct-pzbar b[data-p="ini"]::after { left: 0; }
+.ct-pzbar b::after { content: ""; position: absolute; left: 50%; top: 13px; width: 2px; height: 12px; background: var(--fg); transform: translateX(-50%); }
+.ct-pzl { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.ct-vbig { height: 8px; border-radius: 4px; background: var(--line-2); overflow: hidden; } .ct-vbig i { display: block; height: 100%; border-radius: 4px; }
+.ct-graf { width: 100%; height: auto; display: block; }
+.ct-ult td:first-child { font-family: var(--font); }
+.ct-hist { display: grid; gap: 6px; font-size: 12.5px; color: var(--fg-2); }
+.ct-foot { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line-2); background: var(--surface); }
+@media (max-width: 900px) { .ct-hm { display: none; } }
+@media (max-width: 640px) { .ct-ordm { display: block; width: 100%; } .ct-t thead, .ct-fl { display: none; } .ct-t, .ct-t tbody { display: block; } .ct-t tr.ct-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 4px; border-bottom: 1px solid var(--line-2); border-left: 3px solid var(--x); }
+ .ct-t tr.ct-row td { border: 0; padding: 0; max-width: none !important; background: none !important; } .ct-t .ct-fc { grid-column: 1; grid-row: 1; } .ct-t .ct-sd { grid-column: 2; grid-row: 1; } .ct-t .ct-pz { grid-column: 1; grid-row: 2; } .ct-t .ct-vb { grid-column: 2; grid-row: 2; text-align: right; }
+ .ct-t .ct-pz span { display: inline; } .ct-t .ct-pz .ct-n { margin-left: 6px; } .ct-t tr.ct-row:hover { background: var(--sunken); }
+ .ct-hs { display: none; } .ct-dica, .ct-prev, .ct-gx { display: none; } .ct-grade.gm { grid-template-columns: 1fr; } .ct-gh { flex-wrap: wrap; gap: 8px; } .ct-ga { margin-left: auto; } .ct-tb .ct-loc { flex: 1 1 auto; } .ct-fc { max-width: 190px !important; } .ct-vbar { width: 44px; } }
 </style>
 </head>
 <body>
@@ -1286,7 +1357,7 @@ function seloAoVivo() {
   const hs = $('#hdr-sync'); if (hs) hs.textContent = AOVIVO ? '· ao vivo' : (DB.carregado_em ? '· atualizado ' + DB.carregado_em.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '· online');
 }
 function podeRedesenhar() {
-  return ESTADO === 'app' && $('#drawer').hidden && !UI.editCt && !UI.editLanc && !UI.editUser && !UI.credencial && !(document.activeElement && document.activeElement.matches('input,select,textarea'));
+  return ESTADO === 'app' && $('#drawer').hidden && (!CTDW || CTDW.hidden) && !UI.editCt && !UI.editLanc && !UI.editUser && !UI.credencial && !(document.activeElement && document.activeElement.matches('input,select,textarea'));
 }
 function agendarRedesenho() {
   clearTimeout(tAgenda);
@@ -1477,7 +1548,7 @@ PAGES.inicio = (main) => {
   const dias = Array.from({ length: 7 }, (_, i) => new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i));
   const vence = new Map(); for (const c of D.ct) { if (c.dias >= 0 && c.dias < 7) vence.set(c.fim, [...(vence.get(c.fim) || []), c]); }
   const DS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-  const abrirCt = (c) => vai('contratos', () => { UI.ctFiltro = 'todos'; UI.ctBusca = c.contrato; });
+  const abrirCt = (c) => vai('contratos', () => { UI.ctFiltro = 'todos'; UI.ctBusca = c.contrato; UI.ctAbrir = c.contrato; });
   const tarefa = (ck, tt, sub, tag, cls, fn) => h('button', { class: 'vx-task', type: 'button', onclick: fn || null, disabled: fn ? null : true }, h('span', { class: 'ck' }), h('span', null, h('span', { class: 'tt' }, tt), h('small', null, sub)), h('em', { class: cls }, tag));
   let tarefas = [];
   if (UI.dia) {
@@ -1949,31 +2020,204 @@ function exportarLanc(rows) {
   baixar('lancamentos_medicao_' + hojeISO() + '.csv', '﻿' + [cols.join(';')].concat((rows || DB.medicoes).map((l) => cols.map((c) => esc(l[c])).join(';'))).join('\r\n'), 'text/csv;charset=utf-8');
 }
 
-/* ---------- Contratos ---------- */
+/* ---------- Contratos: tabela com painel de detalhe, ou cartões por farol ---------- */
+const CT_COR = { vencido: 'var(--red-dark)', vermelho: 'var(--red)', amarelo: 'var(--yellow)', verde: 'var(--green)', cinza: 'var(--gray)' };
+const CT_NOME = { vencido: 'Vencido', vermelho: 'Vermelho', amarelo: 'Amarelo', verde: 'Verde', cinza: 'Encerrado' };
+const CT_ORDEM = ['vencido', 'vermelho', 'amarelo', 'verde', 'cinza'];
+const sv = (t, a, ...k) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const [x, y] of Object.entries(a || {})) if (y != null) e.setAttribute(x, y); for (const c of k.flat()) if (c != null) e.append(c instanceof Node ? c : String(c)); return e; };
+const ctPrazo = (d) => d == null ? 'encerrado' : d < 0 ? 'vencido há ' + n0(-d) + (d === -1 ? ' dia' : ' dias') : d === 0 ? 'vence hoje' : 'vence em ' + n0(d) + (d === 1 ? ' dia' : ' dias');
+const ctCorVerba = (c) => c.nivel_verba >= 3 ? 'var(--red)' : c.nivel_verba === 2 ? 'var(--yellow)' : 'var(--brand)';
+const ctPill = (c) => h('span', { class: 'ct-pill', 'data-c': c.cor }, CT_NOME[c.cor]);
+/* 12 meses de medição por contrato (até o mês atual) e as últimas 5 medições */
+function ctSeries() {
+  const h0 = new Date(), meses = [];
+  for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(h0.getFullYear(), h0.getMonth() - i, 1)); meses.push(d.toISOString().slice(0, 10)); }
+  const ix = new Map(meses.map((m, i) => [m, i])), mp = new Map();
+  for (const m of DB.medicoes) {
+    if (!m.contrato || m.status_fr === 'Cancelada') continue;
+    const o = mp.get(m.contrato) || { serie: new Array(12).fill(0), lanc: [] }; mp.set(m.contrato, o);
+    const i = m.mes ? ix.get(m.mes.slice(0, 7) + '-01') : undefined; if (i !== undefined) o.serie[i] += m.valor || 0;
+    o.lanc.push(m);
+  }
+  for (const o of mp.values()) o.lanc = o.lanc.sort((a, b) => String(b.mes || '').localeCompare(String(a.mes || '')) || String(b.criado_em || '').localeCompare(String(a.criado_em || ''))).slice(0, 5);
+  return { meses, mp, vazio: { serie: new Array(12).fill(0), lanc: [] } };
+}
+function ctSpark(serie, w, hh, titulo) {
+  const mx = Math.max(1, ...serie), bw = w / serie.length;
+  return sv('svg', { width: w, height: hh, viewBox: `0 0 ${w} ${hh}`, class: 'ct-spk', role: 'img', 'aria-label': titulo || 'Medição dos últimos 12 meses' },
+    serie.map((v, i) => { const y = v ? Math.max(2, v / mx * (hh - 2)) : 1; return sv('rect', { x: i * bw + 1, y: hh - y, width: Math.max(1, bw - 2), height: y, rx: 1.5, fill: v ? 'var(--brand)' : 'var(--line)' }); }));
+}
+function ctAnel(c, r, fs, sw) {
+  const C = 2 * Math.PI * r, f = Math.min(100, Math.max(0, c.pct)) / 100 * C, s = r * 2 + sw + 2, m = s / 2;
+  return sv('svg', { width: s, height: s, viewBox: `0 0 ${s} ${s}`, role: 'img', 'aria-label': n1(c.pct) + '% da verba usada', class: 'ct-anel' },
+    sv('circle', { cx: m, cy: m, r, fill: 'none', stroke: 'var(--line-2)', 'stroke-width': sw }),
+    sv('circle', { cx: m, cy: m, r, fill: 'none', stroke: ctCorVerba(c), 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-dasharray': f + ' ' + C, transform: `rotate(-90 ${m} ${m})` }),
+    sv('text', { x: m, y: m + fs * 0.36, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, fill: 'var(--fg)', 'font-family': 'var(--mono)' }, n0(c.pct) + '%'));
+}
+function ctEncerrados() { return D.todos.filter((c) => c.status === 'Encerrado' || c.status === 'Cancelado').map((c) => ({ ...c, cor: 'cinza', farol: c.status, dias: null, pct: 0, nivel_verba: 0, incorrido: c.custo_incorrido || 0, saldo: c.valor_contrato - (c.custo_incorrido || 0), media_mensal_6m: 0, meses_verba: null })); }
+const CT_FILTROS = () => [['todos', 'Todos', () => true], ['vencido', 'Vencidos', (c) => c.cor === 'vencido'], ['vermelho', 'Vermelho', (c) => c.cor === 'vermelho'], ['amarelo', 'Amarelo', (c) => c.cor === 'amarelo'], ['verde', 'Verde', (c) => c.cor === 'verde'],
+  ['verba', 'Verba ≥ ' + DB.params.verba1 + '%', (c) => c.pct >= DB.params.verba1], ['acaba', 'Verba acaba antes', (c) => c.acaba_antes], ['encerrados', 'Encerrados', null]];
+function ctLinhas() {
+  const fl = CT_FILTROS().find((x) => x[0] === UI.ctFiltro) || CT_FILTROS()[0], q = norm(UI.ctBusca), loc = UI.ctLoc || '';
+  const base = fl[0] === 'encerrados' ? ctEncerrados() : D.ct.filter(fl[2]);
+  return base.filter((c) => (!loc || c.localidade === loc) && (!q || norm(c.contrato + ' ' + c.fornecedor + ' ' + c.servico + ' ' + (c.gestor || '')).includes(q)));
+}
+function exportarContratos(rows) {
+  const cols = [['contrato', 'contrato'], ['fornecedor', 'fornecedor'], ['servico', 'servico'], ['localidade', 'localidade'], ['inicio', 'inicio'], ['fim', 'fim'], ['dias', 'dias_para_fim'], ['farol', 'farol'], ['valor_contrato', 'valor_contrato'], ['incorrido', 'incorrido'], ['saldo', 'saldo'], ['pct', 'pct_verba'], ['media_mensal_6m', 'media_6_meses'], ['gestor', 'gestor'], ['status', 'status']];
+  const esc = (v) => { const s = v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  baixar('contratos_' + hojeISO() + '.csv', '\ufeff' + [cols.map((c) => c[1]).join(';')].concat(rows.map((r) => cols.map(([k]) => esc(r[k])).join(';'))).join('\r\n'), 'text/csv;charset=utf-8');
+}
+
 PAGES.contratos = (main) => {
-  const pode_ = edita('contratos');
-  main.append(h('div', { class: 'pagehead' }, h('div', null, h('h2', null, 'Contratos'), h('p', null, 'Cadastro e atualização de contratos. Farol: verde vigente, amarelo vence em até ' + DB.params.amarelo + ' dias, vermelho em até ' + DB.params.vermelho + ' dias.')),
-    pode_ && !UI.editCt ? h('button', { class: 'btn pri', type: 'button', onclick: () => { UI.editCt = '__novo'; render(); } }, '+ Novo contrato') : null));
+  const pode_ = edita('contratos'), S = ctSeries(), ser = (c) => S.mp.get(c.contrato) || S.vazio;
+  UI.ctQtd = UI.ctQtd || 15; UI.ctVis = UI.ctVis || 'lista'; UI.ctDens = UI.ctDens || 'cartao'; UI.ctGrupo = UI.ctGrupo || { verde: false }; UI.ctGq = UI.ctGq || {}; UI.ctOrd = UI.ctOrd || { k: 'urg', d: 1 };
+  const area = h('div', { class: 'ct-area' }), rodape = h('div');
+  main.append(h('div', { class: 'pagehead' }, h('div', null, h('h2', null, 'Contratos'), h('p', null, 'Clique num contrato para ver prazo, verba, consumo mês a mês e últimas medições. Farol: amarelo vence em até ' + DB.params.amarelo + ' dias, vermelho em até ' + DB.params.vermelho + ' dias.')),
+    h('div', { class: 'ct-acts' }, h('button', { class: 'btn', type: 'button', onclick: () => exportarContratos(ctLinhas()) }, 'Exportar'),
+      pode_ && !UI.editCt ? h('button', { class: 'btn pri', type: 'button', onclick: () => { UI.editCt = '__novo'; render(); } }, '+ Novo contrato') : null)));
   if (UI.editCt && pode_) main.append(formContrato(UI.editCt === '__novo' ? null : D.todos.find((c) => c.contrato === UI.editCt)));
-  const filtros = [['todos', 'Todos ativos'], ['vencido', 'Vencidos'], ['vermelho', 'Vermelho'], ['amarelo', 'Amarelo'], ['verde', 'Verde'], ['verba', 'Verba ≥ ' + DB.params.verba1 + '%'], ['encerrados', 'Encerrados']];
-  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Filtro de farol' }, filtros.map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(UI.ctFiltro === k), onclick: () => { UI.ctFiltro = k; UI.pgCt = 0; render(); } }, t)));
-  const busca = h('input', { class: 'i grow', id: 'ct-busca', type: 'search', placeholder: 'Buscar contrato, fornecedor ou serviço', value: UI.ctBusca });
-  const area = h('div');
-  const desenhar = () => {
-    const q = norm(UI.ctBusca), f = UI.ctFiltro;
-    let rows = f === 'encerrados' ? D.todos.filter((c) => c.status === 'Encerrado' || c.status === 'Cancelado').map((c) => ({ ...c, cor: 'cinza', farol: 'Encerrado', dias: null, pct: 0, nivel_verba: 0, saldo: c.valor_contrato - (c.custo_incorrido || 0) })) : D.ct;
-    rows = rows.filter((c) => (f === 'todos' || f === 'encerrados' || (f === 'verba' ? c.pct >= DB.params.verba1 : c.cor === f)) && (!q || norm(c.contrato + ' ' + c.fornecedor + ' ' + c.servico).includes(q)));
-    area.replaceChildren(tabela([
-      { t: 'Contrato', v: (c) => c.contrato }, { t: 'Fornecedor', v: (c) => c.fornecedor }, { t: 'Serviço', v: (c) => c.servico }, { t: 'Fim', v: (c) => dataBR(c.fim) },
-      { t: 'Farol', v: (c) => farolEl(c) }, { t: 'Dias', num: true, v: (c) => c.dias == null ? '—' : n0(c.dias) }, { t: 'Valor', num: true, v: (c) => brl(c.valor_contrato) },
-      { t: 'Saldo', num: true, v: (c) => brl(c.saldo) }, { t: '% verba', v: (c) => barra(c) },
-      { t: '', v: (c) => pode_ ? h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.editCt = c.contrato; render(); window.scrollTo(0, 0); } }, 'Editar') : '' }
-    ], rows, UI, 'pgCt'));
-  };
-  busca.addEventListener('input', () => { UI.ctBusca = busca.value; UI.pgCt = 0; desenhar(); });
+
+  // barra de distribuição por farol (clica para filtrar)
+  const tot = D.ct.length || 1, cs = ['vencido', 'vermelho', 'amarelo', 'verde'];
+  const dist = h('div', { class: 'ct-dist', role: 'group', 'aria-label': 'Distribuição por farol' }, cs.map((k) => { const n = D.ct.filter((c) => c.cor === k).length; return n ? h('button', { type: 'button', style: 'flex:' + n + ';background:' + CT_COR[k], 'aria-label': CT_NOME[k] + ': ' + n + ' contratos', title: CT_NOME[k] + ': ' + n, onclick: () => filtrar(k) }) : null; }));
+  const leg = h('div', { class: 'ct-leg' }, cs.map((k) => { const l = D.ct.filter((c) => c.cor === k); return h('button', { type: 'button', onclick: () => filtrar(k) }, h('span', { class: 'ct-dot', style: 'background:' + CT_COR[k] }), CT_NOME[k] + ' ', h('b', null, n0(l.length)), h('span', { class: 'muted' }, ' · ' + brlK(d3.sum(l, (c) => c.saldo)) + ' de saldo')); }));
+
+  const busca = h('input', { class: 'i grow', id: 'ct-busca', type: 'search', placeholder: 'Buscar contrato, fornecedor, serviço ou gestor', value: UI.ctBusca, 'aria-label': 'Buscar contrato' });
+  const chips = h('div', { class: 'ct-chips', role: 'group', 'aria-label': 'Filtro' }, CT_FILTROS().map(([k, t, f]) => { const n = k === 'encerrados' ? ctEncerrados().length : D.ct.filter(f).length;
+    return h('button', { type: 'button', class: 'ct-chip', 'aria-pressed': String(UI.ctFiltro === k), onclick: () => filtrar(k) }, CT_COR[k] ? h('span', { class: 'ct-dot', style: 'background:' + CT_COR[k] }) : null, t, h('b', null, n0(n))); }));
+  const locs = [...new Set(D.todos.map((c) => c.localidade).filter(Boolean))].sort();
+  const loc = h('select', { class: 'i ct-loc', 'aria-label': 'Localidade', onchange: (e) => { UI.ctLoc = e.target.value; reiniciar(); } }, h('option', { value: '' }, 'Todas as localidades'), locs.map((l) => h('option', { value: l, selected: UI.ctLoc === l }, l)));
+  const vis = h('div', { class: 'seg', role: 'group', 'aria-label': 'Visualização' }, [['lista', 'Lista'], ['cartoes', 'Cartões']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(UI.ctVis === k), onclick: () => { UI.ctVis = k; render(); } }, t)));
+  function filtrar(k) { UI.ctFiltro = k; reiniciar(); $$('.ct-chip', chips).forEach((b, i) => b.setAttribute('aria-pressed', String(CT_FILTROS()[i][0] === k))); }
+  function reiniciar() { UI.ctQtd = 15; UI.ctGq = {}; if (UI.ctBusca || UI.ctFiltro !== 'todos' || UI.ctLoc) CT_ORDEM.forEach((k) => { UI.ctGrupo[k] = true; }); desenhar(); }
+  busca.addEventListener('input', () => { UI.ctBusca = busca.value; reiniciar(); });
+
+  const abre = (c) => ({ tabindex: '0', onclick: (e) => { if (!e.target.closest('button')) abrirCt(c); }, onkeydown: (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) { e.preventDefault(); abrirCt(c); } } });
+  const ORD = { urg: null, forn: (c) => norm(c.fornecedor), serv: (c) => norm(c.servico), prazo: (c) => c.dias ?? 1e9, verba: (c) => c.pct, saldo: (c) => c.saldo };
+  function lista(rows) {
+    const o = UI.ctOrd; if (ORD[o.k]) rows = rows.slice().sort((a, b) => { const x = ORD[o.k](a), y = ORD[o.k](b); return (x < y ? -1 : x > y ? 1 : 0) * o.d; });
+    const th = (k, t, cls) => h('th', { class: cls || null, 'aria-sort': o.k === k ? (o.d > 0 ? 'ascending' : 'descending') : null }, k ? h('button', { type: 'button', class: 'ct-ord', onclick: () => { UI.ctOrd = { k, d: o.k === k ? -o.d : (k === 'verba' ? -1 : 1) }; desenhar(); } }, t, h('span', { 'aria-hidden': 'true' }, o.k === k ? (o.d > 0 ? ' ↑' : ' ↓') : ' ↕')) : t);
+    const vis_ = rows.slice(0, UI.ctQtd);
+    const t = h('table', { class: 't ct-t' }, h('thead', null, h('tr', null, th('urg', 'Farol'), th('forn', 'Fornecedor · contrato'), th('serv', 'Serviço', 'ct-hs'), th('prazo', 'Prazo'), th(null, 'Consumo 12 meses', 'ct-hm'), th('verba', 'Verba usada'), th('saldo', 'Saldo', 'num'))),
+      h('tbody', null, vis_.length ? vis_.map((c) => h('tr', { class: 'ct-row', 'data-ct': c.contrato, style: '--x:' + CT_COR[c.cor], 'aria-label': c.fornecedor + ', contrato ' + c.contrato + ', ' + CT_NOME[c.cor], ...abre(c) },
+        h('td', { class: 'ct-fl' }, ctPill(c)),
+        h('td', { class: 'ct-fc' }, h('span', { class: 'ct-fn' }, c.fornecedor), h('span', { class: 'ct-n mono' }, c.contrato + (c.localidade ? ' · ' + c.localidade : ''))),
+        h('td', { class: 'ct-hs ct-sv', title: c.servico }, c.servico),
+        h('td', { class: 'ct-pz' }, h('span', { 'data-c': c.cor }, ctPrazo(c.dias)), h('span', { class: 'ct-n mono' }, dataBR(c.fim))),
+        h('td', { class: 'ct-hm' }, ctSpark(ser(c).serie, 92, 24)),
+        h('td', { class: 'ct-vb' }, h('span', { class: 'ct-vbar' }, h('i', { style: 'width:' + Math.min(100, c.pct) + '%;background:' + ctCorVerba(c) })), h('span', { class: 'mono' + (c.pct >= 100 ? ' ct-neg' : '') }, n1(c.pct) + '%')),
+        h('td', { class: 'num mono ct-sd' + (c.saldo < 0 ? ' ct-neg' : '') }, brlK(c.saldo)))) : h('tr', null, h('td', { colspan: '7', class: 'empty' }, 'Nenhum contrato encontrado.'))));
+    const resto = rows.length - vis_.length;
+    const ordm = h('select', { class: 'i ct-ordm', 'aria-label': 'Ordenar', onchange: (e) => { const [k, d] = e.target.value.split(':'); UI.ctOrd = { k, d: +d }; desenhar(); } },
+      [['urg:1', 'Mais urgente primeiro'], ['prazo:1', 'Prazo: vence antes'], ['verba:-1', 'Verba: mais usada'], ['saldo:1', 'Saldo: menor primeiro'], ['saldo:-1', 'Saldo: maior primeiro'], ['forn:1', 'Fornecedor: A a Z']].map(([v, t]) => h('option', { value: v, selected: v === o.k + ':' + o.d }, t)));
+    return [ordm, h('div', { class: 'scroll' }, t), h('div', { class: 'ct-rod' }, h('span', { class: 'muted' }, n0(vis_.length) + ' de ' + n0(rows.length) + ' contratos · clique numa linha para ver o detalhe'),
+      resto > 0 ? h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.ctQtd += 15; desenhar(); } }, 'Mostrar mais ' + Math.min(15, resto)) : null)];
+  }
+  const cel = () => matchMedia('(max-width: 640px)').matches;
+  const LIM = () => UI.ctDens === 'cartao' ? (cel() ? 4 : 8) : (cel() ? 6 : 12);
+  function cartao(c) {
+    return h('div', { class: 'ct-card', role: 'button', style: '--x:' + CT_COR[c.cor], 'aria-label': c.fornecedor + ', contrato ' + c.contrato, ...abre(c) },
+      h('div', { class: 'ct-ch' }, h('div', null, h('div', { class: 'ct-fn' }, c.fornecedor), h('div', { class: 'ct-n mono' }, c.contrato + ' · ' + c.servico)), ctPill(c)),
+      h('div', { class: 'ct-cm' }, ctAnel(c, 23, 11.5, 6), h('div', { class: 'ct-cs' }, h('span', { class: 'muted' }, 'Saldo'), h('b', { class: 'mono' + (c.saldo < 0 ? ' ct-neg' : '') }, brlK(c.saldo)), ctSpark(ser(c).serie, 140, 22))),
+      h('div', { class: 'ct-cp' }, h('span', { 'data-c': c.cor }, ctPrazo(c.dias)), h('span', { class: 'mono' }, dataBR(c.fim))));
+  }
+  function mini(c) {
+    return h('div', { class: 'ct-mini', role: 'button', style: '--x:' + CT_COR[c.cor], 'aria-label': c.fornecedor + ', contrato ' + c.contrato, ...abre(c) },
+      ctAnel(c, 14, 8.5, 4),
+      h('div', { class: 'ct-mi' }, h('div', { class: 'ct-fn' }, c.fornecedor), h('div', { class: 'ct-n' }, h('span', { 'data-c': c.cor }, ctPrazo(c.dias)), h('span', { class: 'mono' }, ' · ' + c.contrato))),
+      h('b', { class: 'mono' + (c.saldo < 0 ? ' ct-neg' : '') }, brlK(c.saldo)));
+  }
+  function cartoes(rows) {
+    if (!rows.length) return [h('p', { class: 'empty' }, 'Nenhum contrato encontrado.')];
+    const dens = h('div', { class: 'ct-btools' }, h('div', { class: 'seg', role: 'group', 'aria-label': 'Densidade' }, [['cartao', 'Cartões'], ['compacto', 'Compacto']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(UI.ctDens === k), onclick: () => { UI.ctDens = k; UI.ctGq = {}; desenhar(); } }, t))),
+      h('span', { class: 'muted ct-dica' }, 'O anel mostra a verba usada · Verde começa recolhido'), h('span', { style: 'flex:1' }),
+      h('button', { class: 'btn gh sm', type: 'button', onclick: () => { CT_ORDEM.forEach((k) => { UI.ctGrupo[k] = true; }); desenhar(); } }, 'Abrir tudo'),
+      h('button', { class: 'btn gh sm', type: 'button', onclick: () => { CT_ORDEM.forEach((k) => { UI.ctGrupo[k] = false; }); desenhar(); } }, 'Recolher tudo'));
+    const grupos = CT_ORDEM.map((k) => {
+      const l = rows.filter((c) => c.cor === k).sort((a, b) => (a.dias ?? 0) - (b.dias ?? 0)); if (!l.length) return null;
+      const ab = UI.ctGrupo[k] !== false, n = Math.min(l.length, UI.ctGq[k] || LIM()), v80 = l.filter((c) => c.pct >= DB.params.verba1).length;
+      const hd = h('button', { type: 'button', class: 'ct-gh', 'aria-expanded': String(ab), onclick: () => { UI.ctGrupo[k] = !ab; desenhar(); } },
+        h('span', { class: 'ct-chev', 'aria-hidden': 'true' }, '›'), h('span', { class: 'ct-dot', style: 'background:' + CT_COR[k] }), h('b', null, CT_NOME[k]), h('span', { class: 'ct-gn mono' }, n0(l.length)),
+        h('span', { class: 'muted ct-gs' }, brlK(d3.sum(l, (c) => c.saldo)) + ' de saldo'), v80 && k !== 'cinza' ? h('span', { class: 'ct-gx' }, v80 + ' com verba ≥ ' + DB.params.verba1 + '%') : null,
+        h('span', { class: 'ct-prev', 'aria-hidden': 'true' }, ab ? null : l.slice(0, 60).map((c) => h('i', { style: 'background:' + ctCorVerba(c) }))), h('span', { class: 'ct-ga' }, ab ? 'Recolher' : 'Abrir'));
+      if (!ab) return h('section', { class: 'ct-g fech' }, hd);
+      const rest = l.length - n;
+      return h('section', { class: 'ct-g' }, hd, h('div', { class: UI.ctDens === 'cartao' ? 'ct-grade' : 'ct-grade gm' }, l.slice(0, n).map(UI.ctDens === 'cartao' ? cartao : mini)),
+        rest > 0 || n > LIM() ? h('div', { class: 'ct-mais' }, h('span', { class: 'muted' }, n + ' de ' + l.length),
+          rest > 0 ? h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.ctGq[k] = n + LIM(); desenhar(); } }, 'Mostrar mais ' + Math.min(rest, LIM())) : null,
+          rest > LIM() ? h('button', { class: 'btn gh sm', type: 'button', onclick: () => { UI.ctGq[k] = l.length; desenhar(); } }, 'Ver todos') : null,
+          n > LIM() ? h('button', { class: 'btn gh sm', type: 'button', onclick: () => { UI.ctGq[k] = 0; desenhar(); } }, 'Mostrar menos') : null) : null);
+    }).filter(Boolean);
+    return [dens, ...grupos];
+  }
+  function desenhar() { const rows = ctLinhas(); area.replaceChildren(...(UI.ctVis === 'cartoes' ? cartoes(rows) : lista(rows))); }
   desenhar();
-  main.append(card('Contratos cadastrados', null, h('div', { class: 'toolbar' }, busca, seg), area));
+  main.append(h('section', { class: 'card ct-card-main' }, h('div', { class: 'cardhead' }, h('h3', null, 'Contratos'), h('span', { class: 'muted ct-sub' }, n0(D.ct.length) + ' ativos · ordenados pelo mais urgente')),
+    D.ct.length ? h('div', null, dist, leg) : null, h('div', { class: 'toolbar ct-tb' }, busca, loc, vis), chips, area, rodape));
+  if (UI.ctAbrir) { const c = D.ct.find((x) => x.contrato === UI.ctAbrir) || ctEncerrados().find((x) => x.contrato === UI.ctAbrir); UI.ctAbrir = null; if (c) setTimeout(() => abrirCt(c), 0); }
 };
+
+/* Painel lateral do contrato */
+let CTDW = null;
+function fecharCt(semRender) {
+  if (!CTDW || CTDW.hidden) return;
+  CTDW.hidden = true; document.documentElement.style.overflow = '';
+  const v = CTDW.dataset.volta && $('[data-ct="' + CTDW.dataset.volta + '"]'); if (v) v.focus();
+  if (!semRender && PEND_RENDER && podeRedesenhar()) { PEND_RENDER = false; const y = window.scrollY; render(); window.scrollTo(0, y); }
+}
+function abrirCt(c) {
+  if (!CTDW) {
+    CTDW = h('div', { class: 'drawer', id: 'ct-dw', hidden: true }, h('div', { class: 'drawer-bg', onclick: () => fecharCt() }), h('aside', { class: 'drawer-panel ct-panel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ctdw-t' }));
+    document.body.append(CTDW);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && CTDW && !CTDW.hidden) fecharCt(); });
+  }
+  const S = ctSeries(), s = S.mp.get(c.contrato) || S.vazio, P = DB.params;
+  const sec = (t, ...k) => h('section', { class: 'ct-sec' }, h('h4', null, t), ...k);
+  // aviso
+  const av = [];
+  if (c.cor === 'vencido') av.push('Contrato vencido há ' + n0(-c.dias) + (c.dias === -1 ? ' dia' : ' dias') + ' e ainda ativo. Regularizar com aditivo de prazo ou encerramento.');
+  else if (c.cor === 'vermelho' || c.cor === 'amarelo') av.push('Vence em ' + n0(c.dias) + (c.dias === 1 ? ' dia' : ' dias') + '. Avaliar renovação ou aditivo de prazo.');
+  if (c.pct >= 100) av.push('Verba estourada: ' + n1(c.pct) + '% usada.'); else if (c.pct >= P.verba1) av.push(n1(c.pct) + '% da verba já usada.');
+  if (c.acaba_antes && c.pct < 100) av.push('No ritmo atual, a verba acaba em cerca de ' + n1(c.meses_verba) + ' meses, antes do fim do contrato.');
+  const lvAv = c.cor === 'vencido' || c.cor === 'vermelho' || c.pct >= 100 ? 'r' : 'y';
+  // prazo
+  const hj = Date.parse(hojeISO() + 'T00:00:00Z'), ti = Date.parse(c.inicio + 'T00:00:00Z'), tf = Date.parse(c.fim + 'T00:00:00Z');
+  const pz = c.inicio && c.fim && tf > ti ? Math.max(0, Math.min(100, (hj - ti) / (tf - ti) * 100)) : null;
+  // gráfico mensal
+  const W = 440, H = 120, mx = Math.max(1, ...s.serie, c.media_mensal_6m || 0), bw = W / 12, T = tip();
+  const graf = sv('svg', { viewBox: `0 0 ${W} ${H + 18}`, class: 'ct-graf', role: 'img', 'aria-label': 'Medido por mês nos últimos 12 meses' },
+    s.serie.map((v, i) => { const y = v ? Math.max(2, v / mx * H) : 1; const r = sv('rect', { x: i * bw + 4, y: H - y, width: bw - 8, height: y, rx: 2, fill: v ? 'var(--brand)' : 'var(--line)' });
+      const alvo = sv('rect', { x: i * bw, y: 0, width: bw, height: H, fill: 'transparent' });
+      alvo.addEventListener('mousemove', (e) => T.show(e, [h('div', null, h('b', null, mesLbl(S.meses[i]))), h('div', null, brl(v))])); alvo.addEventListener('mouseleave', () => T.hide());
+      return sv('g', null, r, alvo, i % 2 === 0 ? sv('text', { x: i * bw + bw / 2, y: H + 14, 'text-anchor': 'middle', 'font-size': 10, fill: 'var(--muted)' }, mesLbl(S.meses[i]).replace(/\/\d\d(\d\d)$/, '/$1')) : null); }),
+    c.media_mensal_6m ? sv('line', { x1: 0, x2: W, y1: H - c.media_mensal_6m / mx * H, y2: H - c.media_mensal_6m / mx * H, stroke: 'var(--fg-2)', 'stroke-dasharray': '4 3', 'stroke-width': 1 }) : null);
+  const stFr = (m) => h('span', { class: 'chip', 'data-lv': m.status_fr === 'Aprovada' ? '0' : '2' }, m.fr ? m.status_fr || '—' : 'sem FR');
+  const hist = DB.historico.filter((x) => x.contrato === c.contrato).slice().reverse().slice(0, 5);
+  const kp = (l, v, cls, sub) => h('div', { class: 'ct-kp' }, h('span', null, l), h('b', { class: 'mono' + (cls ? ' ' + cls : '') }, v), sub ? h('small', null, sub) : null);
+  const fechar = h('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Fechar', onclick: () => fecharCt() }, sv('svg', { class: 'ic', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'aria-hidden': 'true' }, sv('path', { d: 'M6 6l12 12M18 6L6 18' })));
+  const acts = [
+    edita('medicao') && c.cor !== 'cinza' ? h('button', { class: 'btn pri', type: 'button', onclick: () => { fecharCt(true); LC.fixo = { ...LC.fixo, contrato: c.contrato }; LC.aba = 'novo'; abrirLancador('novo'); } }, 'Lançar medição') : null,
+    edita('contratos') ? h('button', { class: 'btn', type: 'button', onclick: () => { fecharCt(true); UI.editCt = c.contrato; if (PAGINA === 'contratos') render(); else ir('contratos'); window.scrollTo(0, 0); } }, 'Editar contrato') : null,
+    pode('medicao') ? h('button', { class: 'btn gh', type: 'button', onclick: () => { fecharCt(true); UI.medBusca = c.contrato; UI.medOrig = 'todas'; ir('medicao'); } }, 'Ver medições') : null].filter(Boolean);
+  CTDW.dataset.volta = c.contrato;
+  $('.ct-panel', CTDW).replaceChildren(
+    h('header', { class: 'drawer-head', style: 'border-top:3px solid ' + CT_COR[c.cor] }, h('div', null, h('div', { class: 'crumb' }, ctPill(c)), h('h2', { id: 'ctdw-t' }, c.fornecedor), h('div', { class: 'ct-n mono' }, [c.contrato, c.servico, c.localidade].filter(Boolean).join(' · '))), fechar),
+    h('div', { class: 'drawer-body' },
+      av.length ? h('div', { class: 'ct-aviso', 'data-lv': lvAv }, av.join(' ')) : null,
+      h('div', { class: 'ct-kps' }, kp('Valor do contrato', brlK(c.valor_contrato)), kp('Incorrido', brlK(c.incorrido)), kp('Saldo', brlK(c.saldo), c.saldo < 0 ? 'ct-neg' : null),
+        kp('Média 6 meses', c.media_mensal_6m ? brlK(c.media_mensal_6m) : '—', null, c.meses_verba != null && c.saldo > 0 && c.dias > 0 ? 'saldo dura ~' + n1(c.meses_verba) + ' meses' : null)),
+      pz != null ? sec('Prazo', h('div', { class: 'ct-pzbar' }, h('i', { style: 'width:' + pz + '%;background:' + CT_COR[c.cor] }), c.cor !== 'cinza' ? h('b', { style: 'left:' + pz + '%', 'data-p': pz > 92 ? 'fim' : pz < 8 ? 'ini' : null }, 'hoje') : null),
+        h('div', { class: 'ct-pzl' }, h('span', { class: 'mono' }, dataBR(c.inicio)), h('span', { 'data-c': c.cor }, ctPrazo(c.dias)), h('span', { class: 'mono' }, dataBR(c.fim)))) : null,
+      sec('Verba · ' + n1(c.pct) + '% usada', h('div', { class: 'ct-vbig' }, h('i', { style: 'width:' + Math.min(100, c.pct) + '%;background:' + ctCorVerba(c) }))),
+      sec('Medido por mês' + (c.media_mensal_6m ? ' · linha = média 6 meses' : ''), graf),
+      sec('Últimas medições', s.lanc.length ? h('div', { class: 'scroll' }, h('table', { class: 't ct-ult' }, h('thead', null, h('tr', null, h('th', null, 'Mês'), h('th', null, 'Pedido'), h('th', null, 'FR'), h('th', { class: 'num' }, 'Valor'))),
+        h('tbody', null, s.lanc.map((m) => h('tr', null, h('td', null, m.mes ? mesLbl(m.mes) : '—'), h('td', { class: 'mono' }, m.pedido || '—'), h('td', null, m.fr ? h('span', { class: 'mono' }, m.fr) : stFr(m)), h('td', { class: 'num mono' }, brl(m.valor || 0))))))) : h('p', { class: 'muted' }, 'Nenhuma medição lançada para este contrato.')),
+      hist.length ? sec('Histórico', h('div', { class: 'ct-hist' }, hist.map((x) => h('div', null, h('span', { class: 'mono muted' }, dataBR(x.em)), ' ', h('span', null, x.acao), h('small', { class: 'muted' }, ' · ' + (x.por_nome || 'sistema')))))) : null,
+      c.gestor || c.observacao ? sec('Gestão', c.gestor ? h('p', null, 'Gestor: ', h('b', null, c.gestor)) : null, c.observacao ? h('p', { class: 'muted' }, c.observacao) : null) : null),
+    acts.length ? h('footer', { class: 'ct-foot' }, acts) : null);
+  CTDW.hidden = false; document.documentElement.style.overflow = 'hidden';
+  fechar.focus();
+}
 function formContrato(c) {
   const novo = !c, v = c || { status: 'Vigente', localidade: 'Ipatinga' };
   const I = (t, val, extra) => h('input', { class: 'i', type: t || 'text', value: val == null ? '' : val, ...(extra || {}) });
@@ -2057,7 +2301,7 @@ PAGES.alertas = (main) => {
   const forn = (x) => { const n = cont.get(x.contrato) || 0; return h('td', null, h('div', { class: 'al-f' }, nomeBonito(x.fornecedor)), h('div', { class: 'al-c' }, semCt(x) ? 'sem contrato' : x.contrato, n >= 3 ? h('span', { class: 'al-multi', title: 'Este contrato aparece em ' + n + ' categorias de alerta' }, n + ' alertas') : null)); };
   const dd = (n) => n0(n) + (Math.abs(n) === 1 ? ' dia' : ' dias');
   const num = (t, cls) => h('td', { class: 'num' + (cls ? ' ' + cls : '') }, t);
-  const abrir = (x) => h('td', { class: 'num' }, !semCt(x) && pode('contratos') ? h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.ctFiltro = 'todos'; UI.ctBusca = x.contrato; ir('contratos'); } }, 'Abrir') : '');
+  const abrir = (x) => h('td', { class: 'num' }, !semCt(x) && pode('contratos') ? h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.ctFiltro = 'todos'; UI.ctBusca = x.contrato; UI.ctAbrir = x.contrato; ir('contratos'); } }, 'Abrir') : '');
   const maxDV = Math.max(1, ...venc.map((c) => -c.dias)), maxPd = Math.max(1, ...antigas.map((p) => p.valor)), maxTr = Math.max(1, ...trav.map((p) => p.valor));
   const CATS = [
     { g: 'Prazo', k: 'venc', t: 'Vencidos ainda vigentes', sub: 'data final já passou', cor: vermC, rows: venc, d: 'Contratos com data final passada que continuam ativos. Regularize com aditivo de prazo ou encerramento.',
@@ -2383,7 +2627,7 @@ function render() {
   main.append(h('p', { class: 'foot' }, 'Dados do banco Supabase, compartilhados por todos os usuários. Histórico importado da planilha até 19/11/2026. Prazos contados a partir de hoje.'));
 }
 function ir(p) { if (location.hash === '#' + p) render(); else location.hash = p; }
-window.addEventListener('hashchange', () => { UI.editCt = UI.editLanc = UI.editUser = null; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { UI.editCt = UI.editLanc = UI.editUser = null; fecharCt(true); render(); window.scrollTo(0, 0); });
 let rz, larg = innerWidth; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth === larg) return; larg = innerWidth; if (ESTADO === 'app' && !UI.editUser && !UI.editCt && !UI.editLanc && !document.activeElement.matches('input,select,textarea')) render(); }, 200); });
 
 async function entrarComSessao(novoLogin) {
