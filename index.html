@@ -239,6 +239,35 @@ main#main > *, .card > * { min-width: 0; }
 .list li span:first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .list li span:last-child { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
 .acard { border-top: 3px solid var(--line); }
+/* Alertas: lista e detalhe */
+.card.al { display: grid; grid-template-columns: 290px minmax(0, 1fr); padding: 0; overflow: hidden; min-height: 520px; }
+.al-rail { border-right: 1px solid var(--line-2); padding: 10px; background: rgba(28,38,48,.02); display: flex; flex-direction: column; gap: 2px; }
+.al-grp { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); font-weight: 600; padding: 12px 10px 4px; }
+.al-cat { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px; border-radius: 10px; cursor: pointer; font-size: 13px; }
+.al-cat:hover { background: rgba(28,38,48,.04); } .al-cat:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.al-cat[aria-current="true"] { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(28,38,48,.06); }
+.al-cat b { font-variant-numeric: tabular-nums; font-size: 13px; } .al-nm { min-width: 0; line-height: 1.3; } .al-nm small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; flex: none; }
+.al-det { min-width: 0; display: flex; flex-direction: column; }
+.al-hd { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; padding: 18px 22px 14px; border-bottom: 1px solid var(--line-2); flex-wrap: wrap; }
+.al-hd h3 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; } .al-hd p { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; max-width: 70ch; }
+.al-kp { display: flex; gap: 24px; } .al-kp div { display: grid; } .al-kp b { font-size: 20px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .al-kp span { font-size: 11.5px; color: var(--muted); }
+.al-tools { padding: 12px 22px 4px; } .al-busca { max-width: 320px; }
+.al-corpo { padding: 4px 10px 0; }
+.al-t td { vertical-align: middle; } .al-f { font-family: var(--font); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 380px; }
+.al-c { font-family: var(--mono, ui-monospace, monospace); font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.al-multi { font-family: var(--font); font-size: 10.5px; font-weight: 600; color: var(--red); background: #FBEAE7; border-radius: 99px; padding: 1px 7px; }
+.al-bar { display: block; height: 6px; min-width: 90px; border-radius: 9px; background: rgba(28,38,48,.07); position: relative; overflow: hidden; } .al-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 9px; }
+.al-acao { color: var(--muted); font-size: 12px; white-space: nowrap; } .al-crit { color: var(--red); font-weight: 600; }
+.al-sel { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; } .al-sel.r { background: #FBEAE7; color: var(--red); } .al-sel.y { background: #FBF1DF; color: #8A5B0F; }
+.al-vazio { padding: 40px 12px; text-align: center; color: var(--muted); }
+.al-rod { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 16px; font-size: 12px; }
+@media (max-width: 900px) {
+  .card.al { grid-template-columns: 1fr; min-height: 0; }
+  .al-rail { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line-2); gap: 6px; scrollbar-width: none; }
+  .al-grp { display: none; } .al-cat { width: auto; flex: none; grid-template-columns: 8px auto auto; padding: 8px 12px; } .al-nm small { display: none; } .al-nm { white-space: nowrap; }
+  .al-hd, .al-tools { padding-left: 16px; padding-right: 16px; } .al-busca { max-width: none; } .al-acao { display: none; } .al-f { max-width: 220px; }
+}
 .acard[data-c="vermelho"] { border-top-color: var(--red); } .acard[data-c="amarelo"] { border-top-color: var(--yellow); }
 .big { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1.05; }
 
@@ -2008,27 +2037,81 @@ function formContrato(c) {
   return form;
 }
 
-/* ---------- Alertas ---------- */
+/* ---------- Alertas: lista de categorias à esquerda, detalhe à direita ---------- */
 PAGES.alertas = (main) => {
   const P = DB.params;
-  const lista = (rows, l, r) => h('ul', { class: 'list' }, rows.slice(0, 10).map((x) => h('li', null, h('span', { title: l(x) }, l(x)), h('span', null, r(x)))), rows.length > 10 ? h('li', null, h('span', { class: 'muted' }, '+ ' + (rows.length - 10) + ' outros')) : null);
-  const nome = (c) => c.contrato + ' · ' + c.fornecedor;
-  const ac = (cor, titulo, n, sub, corpo) => h('div', { class: 'card acard', 'data-c': cor }, h('h3', null, titulo), h('div', { class: 'toolbar' }, h('span', { class: 'big' }, n), h('span', { class: 'cap muted' }, sub)), corpo);
-  const venc = D.ct.filter((c) => c.cor === 'vencido' || c.cor === 'vermelho').sort((a, b) => a.dias - b.dias);
+  const venc = D.ct.filter((c) => c.dias < 0 && (c.cor === 'vencido' || c.cor === 'vermelho')).sort((a, b) => a.dias - b.dias);
+  const verm = D.ct.filter((c) => c.dias >= 0 && c.cor === 'vermelho').sort((a, b) => a.dias - b.dias);
   const am = D.ct.filter((c) => c.cor === 'amarelo').sort((a, b) => a.dias - b.dias);
   const verba = D.ct.filter((c) => c.pct >= P.verba2).sort((a, b) => b.pct - a.pct);
   const acaba = D.ct.filter((c) => c.acaba_antes && c.pct < 100).sort((a, b) => a.meses_verba - b.meses_verba);
   const lim = (() => { const d = new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth() - 3, 1)).toISOString().slice(0, 10); })();
-  const antigas = D.pendCt.filter((p) => p.mais_antigo <= lim);
-  const trav = D.pendCt.filter((p) => p.status_contrato === 'Em aditamento' || p.status_contrato === 'Sem contrato');
-  main.append(h('div', { class: 'pagehead' }, h('div', null, h('h2', null, 'Alertas'), h('p', null, 'Cada cartão mostra até 10 itens, do mais urgente para o menos urgente.'))),
-    h('div', { class: 'grid3' },
-      ac('vermelho', 'Farol vermelho: vencidos ou até ' + P.vermelho + ' dias', n0(venc.length), n0(D.k.vencidos) + ' já vencidos', lista(venc, nome, (c) => c.dias < 0 ? n0(-c.dias) + ' dias atrás' : dataBR(c.fim) + ' · ' + c.dias + 'd')),
-      ac('amarelo', 'Farol amarelo: vencem em ' + (P.vermelho + 1) + ' a ' + P.amarelo + ' dias', n0(am.length), 'abrir renovação ou nova contratação', lista(am, nome, (c) => dataBR(c.fim) + ' · ' + c.dias + 'd')),
-      ac('vermelho', 'Verba acima de ' + P.verba2 + '%', n0(verba.length), n0(D.k.estouradas) + ' estouradas', lista(verba, nome, (c) => n1(c.pct) + '%')),
-      ac('amarelo', 'Verba acaba antes do fim do contrato', n0(acaba.length), 'no ritmo dos últimos 6 meses', lista(acaba, nome, (c) => n1(c.meses_verba) + ' meses de verba · ' + n1(c.dias / 30.4) + ' de prazo')),
-      ac('amarelo', 'Medições pendentes há 3 meses ou mais', brlK(D.k.ant_valor), n0(D.k.ant_qtd) + ' linhas', lista(antigas.sort((a, b) => b.valor - a.valor), (p) => p.fornecedor, (p) => brlK(p.valor) + ' · desde ' + mesCurto(p.mais_antigo))),
-      ac('vermelho', 'Pendências travadas por falta de verba', brlK(D.k.travado), 'contrato em aditamento ou sem contrato', lista(trav, (p) => p.contrato + ' · ' + p.fornecedor, (p) => brlK(p.valor)))));
+  const antigas = D.pendCt.filter((p) => p.mais_antigo <= lim).sort((a, b) => b.valor - a.valor);
+  const trav = D.pendCt.filter((p) => p.status_contrato === 'Em aditamento' || p.status_contrato === 'Sem contrato').sort((a, b) => b.valor - a.valor);
+  const semCt = (x) => !x.contrato || /^sem/i.test(x.contrato);
+  // quantas categorias cada contrato acumula (para o selo "N alertas")
+  const cont = new Map(); const marca = (rows) => new Set(rows.filter((x) => !semCt(x)).map((x) => x.contrato)).forEach((k) => cont.set(k, (cont.get(k) || 0) + 1));
+  [venc, verm, am, verba, acaba, antigas, trav].forEach(marca);
+  const bar = (p, cor) => h('span', { class: 'al-bar' }, h('i', { style: 'width:' + Math.max(3, Math.min(100, p)) + '%;background:' + cor }));
+  const vermC = 'var(--red)', amC = 'var(--yellow)', infC = 'var(--info, #2F6F8A)';
+  const forn = (x) => { const n = cont.get(x.contrato) || 0; return h('td', null, h('div', { class: 'al-f' }, nomeBonito(x.fornecedor)), h('div', { class: 'al-c' }, semCt(x) ? 'sem contrato' : x.contrato, n > 1 ? h('span', { class: 'al-multi', title: 'Este contrato aparece em ' + n + ' categorias de alerta' }, n + ' alertas') : null)); };
+  const dd = (n) => n0(n) + (Math.abs(n) === 1 ? ' dia' : ' dias');
+  const num = (t, cls) => h('td', { class: 'num' + (cls ? ' ' + cls : '') }, t);
+  const abrir = (x) => h('td', { class: 'num' }, !semCt(x) && pode('contratos') ? h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.ctFiltro = 'todos'; UI.ctBusca = x.contrato; ir('contratos'); } }, 'Abrir') : '');
+  const maxDV = Math.max(1, ...venc.map((c) => -c.dias)), maxPd = Math.max(1, ...antigas.map((p) => p.valor)), maxTr = Math.max(1, ...trav.map((p) => p.valor));
+  const CATS = [
+    { g: 'Prazo', k: 'venc', t: 'Vencidos ainda vigentes', sub: 'data final já passou', cor: vermC, rows: venc, d: 'Contratos com data final passada que continuam ativos. Regularize com aditivo de prazo ou encerramento.',
+      kp: () => [[n0(venc.length), 'contratos'], [venc.length ? n0(-venc[0].dias) + ' d' : '—', 'mais antigo']], cols: ['Fornecedor · contrato', 'Vencido há', '', 'Fim', 'Próxima ação', ''],
+      row: (c) => [forn(c), num(dd(-c.dias)), h('td', null, bar(-c.dias / maxDV * 100, vermC)), num(dataBR(c.fim)), h('td', { class: 'al-acao' }, 'Aditivo de prazo ou encerramento'), abrir(c)] },
+    { g: 'Prazo', k: 'verm', t: 'Vencem em até ' + P.vermelho + ' dias', sub: 'farol vermelho', cor: vermC, rows: verm, d: 'Prazo curto para renovar. Confirme se haverá aditivo ou nova contratação.',
+      kp: () => [[n0(verm.length), 'contratos'], [verm.length ? verm[0].dias + ' d' : '—', 'o mais próximo']], cols: ['Fornecedor · contrato', 'Vence em', '', 'Fim', 'Próxima ação', ''],
+      row: (c) => [forn(c), num(dd(c.dias)), h('td', null, bar(100 - c.dias / P.vermelho * 100, vermC)), num(dataBR(c.fim)), h('td', { class: 'al-acao' }, 'Renovar ou contratar'), abrir(c)] },
+    { g: 'Prazo', k: 'amar', t: 'Vencem em ' + (P.vermelho + 1) + ' a ' + P.amarelo + ' dias', sub: 'farol amarelo', cor: amC, rows: am, d: 'Janela para abrir a renovação ou uma nova contratação sem pressa.',
+      kp: () => [[n0(am.length), 'contratos']], cols: ['Fornecedor · contrato', 'Vence em', 'Fim', 'Próxima ação', ''],
+      row: (c) => [forn(c), num(dd(c.dias)), num(dataBR(c.fim)), h('td', { class: 'al-acao' }, 'Abrir renovação'), abrir(c)] },
+    { g: 'Verba', k: 'verba', t: 'Verba acima de ' + P.verba2 + '%', sub: n0(D.k.estouradas) + ' estouradas', cor: vermC, rows: verba, d: 'Percentual da verba do contrato já medido. Acima de 100% a verba estourou.',
+      kp: () => [[n0(verba.length), 'contratos'], [n0(D.k.estouradas), 'estouradas']], cols: ['Fornecedor · contrato', 'Usado', '', 'Saldo', 'Próxima ação', ''],
+      row: (c) => [forn(c), num(n1(c.pct) + '%', c.pct > 100 ? 'al-crit' : ''), h('td', null, bar(c.pct, c.pct > 100 ? vermC : amC)), num(brlK(c.saldo)), h('td', { class: 'al-acao' }, c.pct > 100 ? 'Aditivo de valor urgente' : 'Planejar aditivo de valor'), abrir(c)] },
+    { g: 'Verba', k: 'acaba', t: 'Verba acaba antes do prazo', sub: 'ritmo dos últimos 6 meses', cor: amC, rows: acaba, d: 'No ritmo de medição dos últimos 6 meses, a verba termina antes da data final do contrato.',
+      kp: () => [[n0(acaba.length), 'contratos']], cols: ['Fornecedor · contrato', 'Verba dura', 'Prazo restante', 'Cobertura', 'Próxima ação', ''],
+      row: (c) => { const pr = Math.max(0.1, c.dias / 30.4), cob = c.meses_verba / pr * 100; return [forn(c), num(n1(c.meses_verba) + ' meses'), num(n1(pr) + ' meses'), h('td', null, bar(cob, cob < 50 ? vermC : amC)), h('td', { class: 'al-acao' }, 'Prever aditivo de valor'), abrir(c)]; } },
+    { g: 'Pendência', k: 'pend', t: 'Pendentes há 3 meses ou mais', sub: brlK(D.k.ant_valor) + ' · ' + n0(D.k.ant_qtd) + ' linhas', cor: infC, rows: antigas, d: 'Medições recebidas que ainda não chegaram a pedido, FR ou NF concluídos.',
+      kp: () => [[brlK(D.k.ant_valor), 'valor'], [n0(D.k.ant_qtd), 'linhas'], [n0(antigas.length), 'fornecedores']], cols: ['Fornecedor · contrato', 'Valor', '', 'Linhas', 'Desde', ''],
+      row: (p) => [forn(p), num(brlK(p.valor)), h('td', null, bar(p.valor / maxPd * 100, infC)), num(n0(p.qtd)), num(mesCurto(p.mais_antigo)), abrir(p)] },
+    { g: 'Pendência', k: 'trav', t: 'Travadas por falta de verba', sub: brlK(D.k.travado), cor: vermC, rows: trav, d: 'Pendências presas porque o contrato está em aditamento ou o fornecedor não tem contrato.',
+      kp: () => [[brlK(D.k.travado), 'valor'], [n0(trav.filter((p) => p.status_contrato === 'Sem contrato').length), 'sem contrato']], cols: ['Fornecedor · contrato', 'Valor', '', 'Situação', 'Próxima ação', ''],
+      row: (p) => { const sem = p.status_contrato === 'Sem contrato'; return [forn(p), num(brlK(p.valor)), h('td', null, bar(p.valor / maxTr * 100, vermC)), h('td', null, h('span', { class: 'al-sel ' + (sem ? 'r' : 'y') }, sem ? 'Sem contrato' : 'Em aditamento')), h('td', { class: 'al-acao' }, sem ? 'Formalizar contrato' : 'Concluir aditamento'), abrir(p)]; } }
+  ];
+  if (!CATS.some((c) => c.k === UI.alCat)) UI.alCat = (CATS.find((c) => c.rows.length) || CATS[0]).k;
+  if (UI.alQtd == null) UI.alQtd = 15;
+  const cat = CATS.find((c) => c.k === UI.alCat);
+  const rail = h('nav', { class: 'al-rail', 'aria-label': 'Categorias de alerta' });
+  let grp = '';
+  for (const c of CATS) {
+    if (c.g !== grp) { grp = c.g; rail.append(h('div', { class: 'al-grp' }, grp)); }
+    rail.append(h('button', { type: 'button', class: 'al-cat', 'aria-current': c.k === UI.alCat ? 'true' : null, onclick: () => { UI.alCat = c.k; UI.alQtd = 15; UI.alBusca = ''; render(); } },
+      h('span', { class: 'al-dot', style: 'background:' + (c.rows.length ? c.cor : 'var(--line)') }), h('span', { class: 'al-nm' }, c.t, h('small', null, c.sub)), h('b', null, n0(c.rows.length))));
+  }
+  const busca = h('input', { class: 'i al-busca', type: 'search', placeholder: 'Buscar fornecedor ou contrato', value: UI.alBusca || '', 'aria-label': 'Buscar nesta categoria' });
+  const corpo = h('div', { class: 'al-corpo' });
+  const pintar = () => {
+    const qq = norm(UI.alBusca || ''); const rows = qq ? cat.rows.filter((x) => norm(x.fornecedor + ' ' + x.contrato).includes(qq)) : cat.rows;
+    const vis = rows.slice(0, UI.alQtd);
+    corpo.replaceChildren(rows.length
+      ? h('div', { class: 'scroll' }, h('table', { class: 't al-t' }, h('thead', null, h('tr', null, cat.cols.map((t, i) => h('th', { class: t === 'Próxima ação' ? 'al-acao' : i > 0 && t !== 'Situação' && t ? 'num' : null }, t)))), h('tbody', null, vis.map((x) => h('tr', null, cat.row(x))))))
+      : h('div', { class: 'al-vazio' }, qq ? 'Nada encontrado para "' + UI.alBusca + '".' : 'Nenhum alerta nesta categoria. Tudo em dia.'),
+      h('div', { class: 'al-rod' }, h('span', { class: 'muted' }, rows.length ? n0(vis.length) + ' de ' + n0(rows.length) : ''),
+        rows.length > vis.length ? h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.alQtd += 15; pintar(); } }, 'Mostrar mais 15') : null));
+  };
+  busca.addEventListener('input', () => { UI.alBusca = busca.value; UI.alQtd = 15; pintar(); });
+  pintar();
+  const det = h('section', { class: 'al-det', 'aria-live': 'polite' },
+    h('div', { class: 'al-hd' }, h('div', null, h('h3', null, h('span', { class: 'al-dot', style: 'background:' + cat.cor }), cat.t), h('p', null, cat.d)),
+      h('div', { class: 'al-kp' }, cat.kp().map(([v, l]) => h('div', null, h('b', null, v), h('span', null, l))))),
+    h('div', { class: 'al-tools' }, busca), corpo);
+  main.append(h('div', { class: 'pagehead' }, h('div', null, h('h2', null, 'Alertas'), h('p', null, 'Escolha uma categoria para ver a lista completa, da mais urgente para a menos urgente.'))),
+    h('div', { class: 'card al' }, rail, det));
+  requestAnimationFrame(() => { const at = rail.querySelector('[aria-current="true"]'); if (at && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = at.offsetLeft - 16; });
 };
 
 /* ---------- Relatórios ---------- */
@@ -2294,7 +2377,7 @@ function render() {
   if (p === 'conta') $('#pg-title').textContent = 'Minha conta';
   seloAoVivo();
   const main = $('#main'); main.replaceChildren();
-  if (p !== 'inicio' && p !== 'conta' && STRIP && !PERFIL.trocar_senha) main.append(STRIP);
+  if (p !== 'inicio' && p !== 'conta' && p !== 'alertas' && STRIP && !PERFIL.trocar_senha) main.append(STRIP);
   PAGES[p](main);
   [...main.children].forEach((c, i) => { if (i < 6) rise(c, i); });
   main.append(h('p', { class: 'foot' }, 'Dados do banco Supabase, compartilhados por todos os usuários. Histórico importado da planilha até 19/11/2026. Prazos contados a partir de hoje.'));
