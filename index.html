@@ -2054,7 +2054,7 @@ PAGES.alertas = (main) => {
   [venc, verm, am, verba, acaba, antigas, trav].forEach(marca);
   const bar = (p, cor) => h('span', { class: 'al-bar' }, h('i', { style: 'width:' + Math.max(3, Math.min(100, p)) + '%;background:' + cor }));
   const vermC = 'var(--red)', amC = 'var(--yellow)', infC = 'var(--info, #2F6F8A)';
-  const forn = (x) => { const n = cont.get(x.contrato) || 0; return h('td', null, h('div', { class: 'al-f' }, nomeBonito(x.fornecedor)), h('div', { class: 'al-c' }, semCt(x) ? 'sem contrato' : x.contrato, n > 1 ? h('span', { class: 'al-multi', title: 'Este contrato aparece em ' + n + ' categorias de alerta' }, n + ' alertas') : null)); };
+  const forn = (x) => { const n = cont.get(x.contrato) || 0; return h('td', null, h('div', { class: 'al-f' }, nomeBonito(x.fornecedor)), h('div', { class: 'al-c' }, semCt(x) ? 'sem contrato' : x.contrato, n >= 3 ? h('span', { class: 'al-multi', title: 'Este contrato aparece em ' + n + ' categorias de alerta' }, n + ' alertas') : null)); };
   const dd = (n) => n0(n) + (Math.abs(n) === 1 ? ' dia' : ' dias');
   const num = (t, cls) => h('td', { class: 'num' + (cls ? ' ' + cls : '') }, t);
   const abrir = (x) => h('td', { class: 'num' }, !semCt(x) && pode('contratos') ? h('button', { class: 'btn sm', type: 'button', onclick: () => { UI.ctFiltro = 'todos'; UI.ctBusca = x.contrato; ir('contratos'); } }, 'Abrir') : '');
